@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app import jobs
 from app.api.deps import engineer, viewer
 from app.api.v1.core import _equipment, _project
+from app.api.v1.http import content_disposition
 from app.db import get_db
 from app.errors import not_found, unprocessable
 from app.llm.factory import get_llm_status
@@ -86,12 +87,11 @@ def get_document(did: str, _: User = Depends(viewer), db: Session = Depends(get_
 @router.get("/documents/{did}/file")
 def get_file(did: str, _: User = Depends(viewer), db: Session = Depends(get_db)) -> Response:
     d = _doc(db, did)
-    safe = d.filename.replace('"', "")
     return Response(
         document_bytes(d),
         media_type=d.media_type,
         headers={
-            "Content-Disposition": f'inline; filename="{safe}"',
+            "Content-Disposition": content_disposition("inline", d.filename),
             "Cache-Control": "private, no-store",
             "X-Content-Type-Options": "nosniff",
         },

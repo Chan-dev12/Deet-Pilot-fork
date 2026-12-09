@@ -80,6 +80,9 @@ class MaterialsConfig(_Strict):
     reference: str | None = None
     grades: list[GradeDef]
     vague_terms: list[str] = Field(default_factory=list)
+    # Regexes (case-sensitive) for text that looks like a material grade. Text matching one of them
+    # that is not a listed alias is an unlisted grade, which makes the check UNCLEAR (review R1).
+    unlisted_grade_patterns: list[str] = Field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -110,6 +113,13 @@ def load_compliance_config(config_dir: Path) -> ComplianceConfig:
             if check.id in check_ids:
                 raise ValueError(f"items.yaml: duplicate check id {check.id}")
             check_ids.add(check.id)
+    for pattern in materials.unlisted_grade_patterns:
+        try:
+            re.compile(pattern)
+        except re.error as exc:
+            raise ValueError(
+                f"materials.yaml: invalid unlisted_grade_patterns entry: {exc}"
+            ) from exc
     aliases: dict[str, str] = {}
     for grade in materials.grades:
         for alias in grade.aliases:

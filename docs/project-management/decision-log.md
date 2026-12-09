@@ -161,6 +161,7 @@ tests.
 | D31 | **The LLM in compliance is advisory.** For the five active checks (all numeric, code, material or expression checks) an LLM answer is recorded but can never change the deterministic result. There is no free-text-only check method yet. | `engines/compliance/evaluate.py` |
 | D32 | **Template-only clarifications.** Clarifications include an explicit-exclusion template and generic fallbacks (`CLR-GEN-*`) for items without a specific template. Requirement values print at the approved MDS precision. | `config/clarifications/templates.yaml` |
 | D33 | **TBE submit and approval re-check the data.** A provisional TBE cannot be submitted (409 `PROVISIONAL`). At approval the scores are re-evaluated from the current compliance data, and approval is refused if the TBE is now provisional or if anything changed since submission (409 `STALE`). This tightens P13; it does not change who may submit or approve. A submitted TBE cannot yet be returned to draft (OQ-30). | `services/tbe.py` |
+| D34 | **Disagreeing offer evidence gives Unclear.** When the offer states different values for one checked field (two flows, two seal plans, two grades, two test pressures or MAWPs), or a single statement holds several values (extraction flag `multiple_values`), the result is **Unclear** and no value is picked. A stated hydrotest factor and a computed test-pressure / MAWP ratio that disagree also give **Unclear**. Grade-like text that is not a listed alias ("A216 WCC" next to "WCB") gives **Unclear**; the patterns only recognise grade-like text and assert no equivalence. This applies P3 and P4 to vendor offers (review R1–R3). | `engines/compliance/*.py`, `config/compliance/materials.yaml` |
 
 ## 6. Change history
 
@@ -170,3 +171,4 @@ tests.
 | 2026-12-09 | The user chose MVP-first. D2, D3, D18, D19, D21 and D25 were simplified for the MVP, and the deferrals were listed. |
 | 2026-12-09 | MVP implemented. D26–D32 were recorded from the build. |
 | 2026-12-09 | Review pass: D33 (TBE re-check at submit and approval) and OQ-30 added. |
+| 2026-12-09 | Review fixes R1–R4 and R9 landed; D34 recorded. |

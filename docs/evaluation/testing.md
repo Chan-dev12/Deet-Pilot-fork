@@ -1,6 +1,6 @@
 # Testing
 
-**Current result (2026-12-09):** `pytest`: **314 passed** (271 at the MVP freeze, plus 43 from the review pass); `ruff check .`: clean.
+**Current result (2026-12-09):** `pytest`: **336 passed** (271 at the MVP freeze, 43 from the review pass, 22 from the R1–R4/R9 fixes); `ruff check .`: clean.
 
 All tests are deterministic and offline: no network, and no real LLM. LLM behaviour is tested with
 `tests/fakes/llm.py` and `httpx.MockTransport`.
@@ -13,11 +13,12 @@ All tests are deterministic and offline: no network, and no real LLM. LLM behavi
 | `tests/unit/llm` | 24 | Egress allowlist (loopback only), the Ollama request format, and provider selection and status labels. |
 | `tests/unit/rules` | 17 | VAL-* pass/fail/not-evaluable. Proposed rules never run. DRV-FLOW-001 proposes 120 m³/h only for converted values. |
 | `tests/unit/mds` | 3 | Candidate choice and a stable content hash. |
-| `tests/unit/compliance` | 37 | All four classes for every item. Hedges and negations. The evidence predicate. The stated-precision guard. Combined seal plans. P-101 vendors A–D. |
+| `tests/unit/compliance` | 55 | All four classes for every item. Hedges and negations. The evidence predicate. The stated-precision guard (numeric_min and numeric_equal). Combined seal plans. Disagreeing offer values, unlisted grades and factor-vs-ratio conflicts (review R1–R4). P-101 vendors A–D. |
 | `tests/unit/clarifications` | 6 | Exact deck sentences. "No clarification needed." when compliant. Fallbacks. |
 | `tests/unit/tbe` | 12 | Formulas and the fixtures A 46.80 / B 88.20 / C 74.40 / D 64.00. Weight validation. W = 0 is not evaluable. |
 | `tests/unit/exports` | 22 | Sheets and sections. Watermark present when and only when the export is a draft. The 9 TBE sections in order. The provisional banner hides ranks. Unicode (m³/h, ≥, ×) survives in the PDFs. |
 | `tests/unit/demo_data` | 23 | Byte-identical regeneration. PDS cell B14/C14/D14. Every gold locator re-read from the generated files. |
+| `tests/unit/test_content_disposition.py` | 4 | Download headers are valid for any file name: an ASCII fallback plus the exact UTF-8 name in `filename*` (review R9). |
 | `tests/integration` | 3 | Audit rows cannot be updated or deleted. 401 responses as problem+json. Roles and request validation. |
 | `tests/e2e` | 4 | The whole P-101 workflow through the HTTP API (below). Offers need an approved MDS. Unsupported uploads are rejected. |
 

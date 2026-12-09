@@ -66,15 +66,15 @@ and all tests pass, but no second reviewer has verified them yet.
 
 | # | Area | Finding | State |
 |---|---|---|---|
-| R1 | Compliance engine | Material check returns Compliant when the required grade appears anywhere in the text ("A216 WCC, impeller WCB") | open: **fix first** |
-| R2 | Compliance engine | Hydrotest: a stated "1.5 × MAWP" wins over a contradicting test pressure / MAWP ratio | open: **fix first** |
-| R3 | Compliance engine | Numeric and code checks read only the first candidate and ignore `multiple_values` flags; disagreeing values must give Unclear | open: **fix first** |
-| R4 | Compliance engine | `numeric_equal` lacks the D27 stated-precision guard ("40 HP" vs 30 kW) | open |
+| R1 | Compliance engine | Material check returns Compliant when the required grade appears anywhere in the text ("A216 WCC, impeller WCB") | landed (D34: unlisted grade-like text gives Unclear) |
+| R2 | Compliance engine | Hydrotest: a stated "1.5 × MAWP" wins over a contradicting test pressure / MAWP ratio | landed (D34: disagreement gives Unclear, `CLR-HYDRO-005`) |
+| R3 | Compliance engine | Numeric and code checks read only the first candidate and ignore `multiple_values` flags; disagreeing values must give Unclear | landed (D34, all five check methods, `CLR-GEN-005`) |
+| R4 | Compliance engine | `numeric_equal` lacks the D27 stated-precision guard ("40 HP" vs 30 kW) | landed |
 | R5 | Compliance engine | The hedge/negation lexicon scans the whole quote rather than the value clause ("…; NPSHr approx. 3 m" masks a flow shortfall) | open |
 | R6 | Compliance engine | An advisory LLM answer is labelled `method = llm` (read); seal-plan parsing differs between extraction and compliance | open |
 | R7 | Extraction | D29: when a shared label parses cleanly for both fields, neither is flagged; LLM candidates point at the label cell (read) | open |
 | R8 | Documents | Removing a document while its extraction is queued brings it back when the job finishes | open |
-| R9 | Downloads | Non-Latin-1 file names (e.g. "P–101") cause a 500 in Content-Disposition | open |
+| R9 | Downloads | Non-Latin-1 file names (e.g. "P–101") cause a 500 in Content-Disposition | landed (RFC 5987 `filename*`) |
 | R10 | Uploads | The 50 MB limit is checked only after the body is spooled; no xlsx zip-bomb cap | open |
 | R11 | Audit | Missing `project_id` on conflict rows; no `before` on conflict resolution; the override audit row omits the deviation change | open |
 | R12 | MDS history | Snapshots and the content hash omit the verbatim original and the provenance fields | partial: check |

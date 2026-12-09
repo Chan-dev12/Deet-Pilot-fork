@@ -127,6 +127,48 @@ def sources_for(check: CheckDef, ctx: CheckContext) -> list[Source]:
     ]
 
 
+def reading(candidate: ExtractedCandidate) -> tuple[object, ...]:
+    """What a candidate says, for comparing candidates: the normalised quantity when there is one,
+    otherwise the value and unit as written."""
+    q = candidate.normalisation
+    if q is not None and q.status == "ok" and q.normalised_value is not None:
+        return ("normalised", q.normalised_value, q.normalised_unit, q.pressure_basis)
+    return ("as_written", candidate.original_value.strip(), (candidate.original_unit or "").strip())
+
+
+def disagreeing(candidates: list[ExtractedCandidate]) -> bool:
+    """True when the offer states more than one different value for the field, or a single
+    statement holds several values (extraction flag ``multiple_values``). Review R3."""
+    if any("multiple_values" in c.flags for c in candidates):
+        return True
+    return len({reading(c) for c in candidates}) > 1
+
+
+def several_values(
+    ctx: CheckContext,
+    field: FieldDef,
+    required: str,
+    rule_text: str,
+    offered: list[str],
+    evidence: list[Evidence],
+    texts: list[str],
+) -> MethodResult:
+    """UNCLEAR: the offer gives several different values; no one of them is picked (P3, P4)."""
+    shown = list(dict.fromkeys(o for o in offered if o))
+    return MethodResult(
+        classification="unclear",
+        reason="multiple_values",
+        required_display=required,
+        offered_display=" / ".join(shown) or NOT_STATED,
+        explanation=f"The offer states different values for the {field.name.lower()} "
+        f"({'; '.join(shown)}); the offered value cannot be confirmed",
+        rule_text=rule_text,
+        evidence=evidence,
+        texts=texts,
+        value_found=True,
+    )
+
+
 def missing(required: str, rule_text: str) -> MethodResult:
     return MethodResult(
         classification="missing",

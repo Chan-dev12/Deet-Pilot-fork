@@ -5,7 +5,7 @@ Terms used: "implemented and tested", "implemented, not tested", "partial", "not
 
 ## Verified on this machine
 
-- `pytest`: **314 passed**; `ruff check .`: clean (see [testing.md](../evaluation/testing.md)).
+- `pytest`: **336 passed**; `ruff check .`: clean (see [testing.md](../evaluation/testing.md)).
 - The P-101 end-to-end flow passes through the HTTP API (test). It was repeated by hand against a live `uvicorn`
   server with the background job runner.
 - `npm run build` (strict TypeScript + Vite): see the frontend section below.
@@ -43,12 +43,9 @@ frontend section" above are **implemented, not tested** at UI level: no browser 
 
 ## Known issues (code review, 2026-12-09)
 
-A code review found engine and hardening issues. The most important open ones:
-- a false Compliant on material grades in unusual wording;
-- the hydrotest factor vs pressure-ratio conflict;
-- multiple disagreeing offer values.
-
-None of them change the P-101 demo results. They are the first Stage 1 item: see the review backlog in
+The three "fix first" compliance findings (R1 material grades in unusual wording, R2 hydrotest factor vs
+pressure ratio, R3 multiple disagreeing offer values) are fixed, together with R4 and R9 (D34). None of them
+changed the P-101 demo results. The remaining open items are in the review backlog in
 [product-roadmap.md](product-roadmap.md).
 
 ## Partial, or deliberately limited

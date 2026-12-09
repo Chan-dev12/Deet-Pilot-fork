@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import approver, engineer, viewer
 from app.api.v1.core import _equipment
+from app.api.v1.http import content_disposition
 from app.db import get_db
 from app.errors import not_found
 from app.models import MdsRevision, User
@@ -31,7 +32,7 @@ def download(data: bytes, filename: str, media: str) -> Response:
         data,
         media_type=media,
         headers={
-            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Content-Disposition": content_disposition("attachment", filename),
             "Cache-Control": "private, no-store",
         },
     )
