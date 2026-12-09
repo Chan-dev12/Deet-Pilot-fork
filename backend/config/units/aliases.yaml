@@ -1,0 +1,144 @@
+# Unit aliases for datasheet spellings (DA-015). Validated on load by app.engines.units.config.
+#
+# * `units`: every recognised spelling maps to ONE unit entry: its Pint expression, the physical
+#   quantity it measures and (pressure only) the basis it states (gauge / absolute / none).
+# * `ambiguous`: spellings that are recognised but NEVER converted (P3/P5). An entry may be resolved by
+#   a project unit policy (`policy: hp_means`), otherwise the value stays "ambiguous".
+# * `unit_sets`: the sets used by the field schema (`unit_set:`), with the canonical unit (an entry name).
+# * Matching: exact spelling first (whitespace collapsed, enclosing brackets removed), then a
+#   case-insensitive match (never for one-character spellings such as "C", "F", "K", "m", "V", "W").
+# * `case_sensitive: true`: letter case is part of the unit (SI prefixes: "MPa" mega vs "mPa" milli,
+#   "mm" vs "Mm", "MW" vs "mW"). These spellings match exactly only; a spelling that matches one of
+#   them only when case is ignored ("mPa g", "Mm", "mW", "MPA") is AMBIGUOUS and never converted.
+# To add a spelling: add it here and add a conversion test with a hand-computed value (AGENTS.md §9).
+version: 1.0.0
+assumption: DA-015
+
+# Extra Pint definitions (Pint's own "gallon" etc. are not used directly; every factor is explicit).
+pint_definitions:
+  - "USgpm = 231 * inch ** 3 / minute"
+  - "UKgpm = 4.54609 * liter / minute"
+  - "hp_mech = 550 * foot * force_pound / second"
+  - "hp_elec = 746 * watt"
+  - "hp_metric = 75 * kilogram_force * meter / second"
+
+unit_sets:
+  FLOW: {quantity: flow, canonical: "m³/h"}
+  PRESSURE: {quantity: pressure, canonical: "bar"}
+  TEMPERATURE: {quantity: temperature, canonical: "°C"}
+  LENGTH_HEAD: {quantity: length, canonical: "m"}
+  LENGTH_SMALL: {quantity: length, canonical: "mm"}
+  POWER: {quantity: power, canonical: "kW"}
+  SPEED: {quantity: speed, canonical: "rpm"}
+  VISCOSITY_DYNAMIC: {quantity: viscosity_dynamic, canonical: "cP"}
+  DIMENSIONLESS: {quantity: dimensionless, canonical: null}
+  PERCENT: {quantity: percent, canonical: "%"}
+  VOLTAGE: {quantity: voltage, canonical: "V"}
+  FREQUENCY: {quantity: frequency, canonical: "Hz"}
+
+# Written after a dimensionless value to say "no unit".
+dimensionless_markers: ["-", "–", "—"]
+
+# Words that may follow a number but are not units ("120 m³/h at rated head", "16 approx.").
+non_unit_words:  # quoted: YAML would read on/yes/no as booleans
+  ["at", "@", "approx", "approx.", "approximately", "about", "abt.", "nominal", "nom.",
+   "typical", "typ.", "rated", "normal", "minimum", "maximum", "min.", "max.", "each", "per",
+   "for", "with", "and", "or", "to", "from", "see", "note", "note:", "by", "as", "is", "of",
+   "on", "when", "(", ")", ","]
+
+# Qualifier words allowed BEFORE a value's number ("approx. 120 m³/h"). Anything else before the
+# number ("see note 3", "<= 16") makes the value not numeric, so it is reviewed instead of guessed.
+value_prefix_words:
+  ["approx", "approx.", "approximately", "about", "abt.", "abt", "ca.", "circa", "~", "nominal",
+   "nom.", "nom", "rated", "normal", "typ.", "typical", "max", "max.", "maximum", "min", "min.",
+   "minimum", "design", "@", "at"]
+
+units:
+  # --- flow ---------------------------------------------------------------------------------
+  - {name: "m³/h", quantity: flow, pint: "meter ** 3 / hour",
+     aliases: ["m³/h", "m3/h", "m3/hr", "m³/hr", "m^3/h", "m^3/hr", "cu.m/h", "cu.m/hr", "cum/h"]}
+  - {name: "USgpm", quantity: flow, pint: "USgpm",
+     aliases: ["USgpm", "US gpm", "gpm (US)", "gpm(US)", "usgpm", "US gal/min"]}
+  - {name: "UKgpm", quantity: flow, pint: "UKgpm", aliases: ["UKgpm", "UK gpm", "gpm (UK)", "Igpm"]}
+  - {name: "l/s", quantity: flow, pint: "liter / second", aliases: ["l/s", "L/s", "lps"]}
+  - {name: "l/min", quantity: flow, pint: "liter / minute", aliases: ["l/min", "L/min", "lpm"]}
+  - {name: "m³/s", quantity: flow, pint: "meter ** 3 / second", aliases: ["m3/s", "m³/s", "m^3/s"]}
+
+  # --- pressure (basis stated by the spelling) ------------------------------------------------
+  - {name: "bar", quantity: pressure, pint: "bar", aliases: ["bar"]}
+  - {name: "bar g", quantity: pressure, pint: "bar", basis: gauge,
+     aliases: ["bar g", "barg", "bar(g)", "bar (g)", "bar.g", "bar-g"]}
+  - {name: "bar a", quantity: pressure, pint: "bar", basis: absolute,
+     aliases: ["bar a", "bara", "bar(a)", "bar (a)", "bar.a", "bar-a"]}
+  - {name: "psi", quantity: pressure, pint: "psi", aliases: ["psi"]}
+  - {name: "psig", quantity: pressure, pint: "psi", basis: gauge,
+     aliases: ["psig", "psi g", "psi(g)", "psi (g)"]}
+  - {name: "psia", quantity: pressure, pint: "psi", basis: absolute,
+     aliases: ["psia", "psi a", "psi(a)", "psi (a)"]}
+  - {name: "kPa", quantity: pressure, pint: "kilopascal", aliases: ["kPa"]}
+  - {name: "kPa g", quantity: pressure, pint: "kilopascal", basis: gauge,
+     aliases: ["kPa g", "kPag", "kPa(g)", "kPa (g)"]}
+  - {name: "kPa a", quantity: pressure, pint: "kilopascal", basis: absolute,
+     aliases: ["kPa a", "kPaa", "kPa(a)", "kPa (a)"]}
+  - {name: "MPa", quantity: pressure, pint: "megapascal", case_sensitive: true, aliases: ["MPa"]}
+  - {name: "MPa g", quantity: pressure, pint: "megapascal", basis: gauge, case_sensitive: true,
+     aliases: ["MPa g", "MPag", "MPa(g)", "MPa (g)"]}
+  - {name: "MPa a", quantity: pressure, pint: "megapascal", basis: absolute, case_sensitive: true,
+     aliases: ["MPa a", "MPaa", "MPa(a)", "MPa (a)"]}
+  - {name: "kg/cm²", quantity: pressure, pint: "kilogram_force / centimeter ** 2",
+     aliases: ["kg/cm2", "kg/cm²", "kgf/cm2", "kgf/cm²"]}
+  - {name: "kg/cm² g", quantity: pressure, pint: "kilogram_force / centimeter ** 2", basis: gauge,
+     aliases: ["kg/cm2 g", "kg/cm2g", "kg/cm2(g)", "kg/cm² g", "kg/cm²g", "kgf/cm2 g", "kgf/cm2g"]}
+  - {name: "kg/cm² a", quantity: pressure, pint: "kilogram_force / centimeter ** 2", basis: absolute,
+     aliases: ["kg/cm2 a", "kg/cm2a", "kg/cm2(a)", "kg/cm² a", "kgf/cm2 a", "kgf/cm2a"]}
+
+  # --- temperature (offset conversion) --------------------------------------------------------
+  - {name: "°C", quantity: temperature, pint: "degC", aliases: ["°C", "degC", "deg C", "deg. C", "C", "ºC"]}
+  - {name: "°F", quantity: temperature, pint: "degF", aliases: ["°F", "degF", "deg F", "deg. F", "F", "ºF"]}
+  - {name: "K", quantity: temperature, pint: "kelvin", aliases: ["K"]}
+
+  # --- length -----------------------------------------------------------------------------------
+  - {name: "m", quantity: length, pint: "meter", aliases: ["m"]}
+  - {name: "ft", quantity: length, pint: "foot", aliases: ["ft", "feet"]}
+  - {name: "mm", quantity: length, pint: "millimeter", case_sensitive: true, aliases: ["mm"]}
+  - {name: "in", quantity: length, pint: "inch", aliases: ["in", "inch", "inches", "in."]}
+
+  # --- power --------------------------------------------------------------------------------------
+  - {name: "kW", quantity: power, pint: "kilowatt", aliases: ["kW"]}
+  - {name: "W", quantity: power, pint: "watt", aliases: ["W"]}
+  - {name: "MW", quantity: power, pint: "megawatt", case_sensitive: true, aliases: ["MW"]}
+  - {name: "hp (mech)", quantity: power, pint: "hp_mech",
+     aliases: ["hp(mech)", "hp (mech)", "bhp(mech)", "bhp (mech)", "HP(mech)", "HP (mech)", "hp_mech"]}
+  - {name: "hp (elec)", quantity: power, pint: "hp_elec",
+     aliases: ["hp(elec)", "hp (elec)", "HP(elec)", "HP (elec)", "hp_elec"]}
+  - {name: "hp (metric)", quantity: power, pint: "hp_metric", aliases: ["PS", "CV", "hp_metric"]}
+
+  # --- speed ----------------------------------------------------------------------------------------
+  - {name: "rpm", quantity: speed, pint: "revolution / minute", aliases: ["rpm", "r/min", "1/min", "min-1", "min⁻¹"]}
+
+  # --- dynamic viscosity ------------------------------------------------------------------------------
+  - {name: "cP", quantity: viscosity_dynamic, pint: "centipoise", aliases: ["cP", "cPs", "cp"]}
+  - {name: "mPa·s", quantity: viscosity_dynamic, pint: "millipascal * second", case_sensitive: true,
+     aliases: ["mPa.s", "mPa·s", "mPa s", "mPas"]}
+  - {name: "Pa·s", quantity: viscosity_dynamic, pint: "pascal * second", aliases: ["Pa.s", "Pa·s", "Pa s"]}
+  # kinematic viscosity: recognised so that it is reported as INCOMPATIBLE on a dynamic-viscosity
+  # field (converting needs the density, which is never assumed)
+  # case-sensitive because of "mm²/s" (vs "Mm²/s"); "cSt" itself is matched exactly
+  - {name: "cSt", quantity: viscosity_kinematic, pint: "centistokes", case_sensitive: true,
+     aliases: ["cSt", "mm²/s", "mm2/s"]}
+
+  # --- percent / electrical ---------------------------------------------------------------------------
+  - {name: "%", quantity: percent, pint: "percent", aliases: ["%", "percent"]}
+  - {name: "V", quantity: voltage, pint: "volt", aliases: ["V", "volt", "volts"]}
+  - {name: "kV", quantity: voltage, pint: "kilovolt", aliases: ["kV"]}
+  - {name: "Hz", quantity: frequency, pint: "hertz", aliases: ["Hz"]}
+
+ambiguous:
+  - spellings: ["gpm", "GPM", "gal/min"]
+    quantity: flow
+    note: "'gpm' does not state US or imperial gallons; not converted (DA-015, OQ-13)"
+  - spellings: ["hp", "HP", "bhp", "BHP", "Hp"]
+    quantity: power
+    note: "'HP' does not state mechanical, electrical or metric horsepower; not converted without a project unit policy (DA-015, OQ-13)"
+    policy: hp_means
+    policy_units: {mechanical: "hp (mech)", electrical: "hp (elec)", metric: "hp (metric)"}

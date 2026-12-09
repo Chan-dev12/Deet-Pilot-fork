@@ -1,0 +1,108 @@
+# Clarification question templates (CLR-*). Template-only: no LLM rephrasing (D15).
+# Selection, most specific first:
+#   (item_key, classification, reason) -> ("*", classification, reason) -> (item_key, classification)
+#   -> ("*", classification). COMPLIANT items get `compliant_text` with needed = false.
+# Placeholders: {required} / {offered} (item display values, requirement at the APPROVED precision),
+# {title}, {title_lower}, and any key of the item's check details (e.g. required_code, offered_code).
+# `placeholders` maps a template-specific name to one of those keys (seal plan codes are bare: "53B").
+# If a template cannot be filled, the next template in the selection order is used.
+version: 1
+compliant_id: CLR-NONE
+compliant_text: "No clarification needed."
+
+templates:
+  # Rated flow
+  - id: CLR-FLOW-001
+    item_key: rated_flow
+    classification: deviating
+    text: "Please confirm {required} at rated head or submit a revised performance curve."
+  - id: CLR-FLOW-002
+    item_key: rated_flow
+    classification: unclear
+    text: "Please confirm the rated flow offered at rated head is at least {required}, without qualification."
+  - id: CLR-FLOW-003
+    item_key: rated_flow
+    classification: missing
+    text: "Please state the rated flow offered at rated head in m³/h."
+
+  # Mechanical seal
+  - id: CLR-SEAL-001
+    item_key: seal_plan
+    classification: deviating
+    text: "Please confirm Plan {required_plan} can be supplied, or justify Plan {offered_plan}."
+    placeholders: {required_plan: required_code, offered_plan: offered_code}
+  - id: CLR-SEAL-002
+    item_key: seal_plan
+    classification: unclear
+    text: "Please confirm Plan {required_plan} will be supplied without alternatives."
+    placeholders: {required_plan: required_code}
+  - id: CLR-SEAL-003
+    item_key: seal_plan
+    classification: missing
+    text: "Please state the API 682 seal plan offered."
+
+  # Casing material
+  - id: CLR-CASING-001
+    item_key: casing_material
+    classification: deviating
+    text: "Please confirm {required} can be supplied for the casing, or justify {offered}."
+  - id: CLR-CASING-002
+    item_key: casing_material
+    classification: unclear
+    text: "Please state the casing material and grade offered."
+  - id: CLR-CASING-003
+    item_key: casing_material
+    classification: missing
+    text: "Please state the casing material and grade offered."
+
+  # Hydrotest
+  - id: CLR-HYDRO-001
+    item_key: hydrotest
+    classification: deviating
+    text: "Please confirm the hydrotest will be performed at {required}, or justify the offered test pressure."
+  - id: CLR-HYDRO-002
+    item_key: hydrotest
+    classification: unclear
+    reason: mawp_missing
+    text: "Please state the casing MAWP in bar g so that the {required} hydrotest requirement can be verified."
+  - id: CLR-HYDRO-003
+    item_key: hydrotest
+    classification: unclear
+    text: "Please state the hydrotest pressure in bar g."
+  - id: CLR-HYDRO-004
+    item_key: hydrotest
+    classification: missing
+    text: "Please state the hydrotest pressure in bar g."
+
+  # Motor
+  - id: CLR-MOTOR-001
+    item_key: motor
+    classification: deviating
+    text: "Please confirm a {required} motor can be supplied, or justify the offered {offered}."
+  - id: CLR-MOTOR-002
+    item_key: motor
+    classification: unclear
+    text: "Please confirm the motor rated power and enclosure protection (IP code) offered."
+  - id: CLR-MOTOR-003
+    item_key: motor
+    classification: missing
+    text: "Please state the motor rated power and enclosure protection (IP code) offered."
+
+  # Generic (any item)
+  - id: CLR-GEN-001
+    item_key: "*"
+    classification: deviating
+    reason: explicit_exclusion
+    text: "The offer excludes the {title_lower}. Please confirm {required} can be supplied."
+  - id: CLR-GEN-002
+    item_key: "*"
+    classification: deviating
+    text: "Please confirm {required} can be supplied for the {title_lower}, or justify {offered}."
+  - id: CLR-GEN-003
+    item_key: "*"
+    classification: unclear
+    text: "Please confirm the {title_lower} offered meets {required}, without qualification."
+  - id: CLR-GEN-004
+    item_key: "*"
+    classification: missing
+    text: "Please state the {title_lower} offered."

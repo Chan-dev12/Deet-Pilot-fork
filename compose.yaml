@@ -1,0 +1,21 @@
+# Optional PostgreSQL 17 for DataSheet Pilot (the MVP defaults to SQLite).
+# docker compose up -d db
+# then: DSP_DATABASE_URL=postgresql+psycopg://dsp:dsp@127.0.0.1:5432/datasheet_pilot
+#       pip install -e "backend[postgres]" && python -m app.cli init-db
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: dsp
+      POSTGRES_PASSWORD: dsp
+      POSTGRES_DB: datasheet_pilot
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dsp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dsp -d datasheet_pilot"]
+      interval: 5s
+      retries: 10
+volumes:
+  dsp_pgdata:

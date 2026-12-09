@@ -1,0 +1,23 @@
+# Derivation rules (DRV-*). Derivations only PROPOSE values; the engineer accepts or rejects each one (D10).
+# Check types (implemented generically in app/engines/rules/derivation.py):
+#   round_converted  params: field, decimals, rounding (ROUND_HALF_UP), explanation_decimals
+#                    -> when the field value was converted from a different unit, propose the normalised
+#                       value rounded to `decimals`. Not proposed when the source already uses the
+#                       canonical unit (no conversion happened).
+kind: derivation
+version: 1
+rules:
+  - id: DRV-FLOW-001
+    version: 1
+    name: Rated flow rounded after unit conversion
+    description: When the rated flow was stated in another unit, propose the converted value rounded to 0 dp (ROUND_HALF_UP) for the MDS. Example 528 USgpm = 119.92 m³/h -> 120 m³/h.
+    check: round_converted
+    params:
+      field: rated_flow
+      decimals: 0
+      rounding: ROUND_HALF_UP
+      explanation_decimals: 2
+    severity: info
+    approval_status: demo_assumption
+    reference: DA-001
+    enabled: true

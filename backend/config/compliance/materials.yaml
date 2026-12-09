@@ -1,0 +1,53 @@
+# Material grade aliases (DA-002, DA-017). Demonstration assumption, editable; open question OQ-03
+# (approved materials list and accepted grade equivalences). Only spellings of the SAME grade are listed
+# here; no equivalence between different grades is assumed.
+# Matching is case-insensitive; an alias matches only when it is not directly preceded or followed by a
+# letter or digit ("CF8" does not match inside "CF8M").
+version: 1
+approval_status: demo_assumption
+reference: DA-002
+
+grades:
+  - canonical: "ASTM A216 WCB"
+    aliases:
+      - "ASTM A216 Gr. WCB"
+      - "ASTM A216 Gr WCB"
+      - "ASTM A216 Grade WCB"
+      - "ASTM A216 WCB"
+      - "A216 WCB"
+      - "A216-WCB"
+      - "WCB"
+  - canonical: "ASTM A351 CF8M"
+    aliases:
+      - "ASTM A351 Gr. CF8M"
+      - "ASTM A351 Gr CF8M"
+      - "ASTM A351 Grade CF8M"
+      - "ASTM A351 CF8M"
+      - "A351 CF8M"
+      - "A351-CF8M"
+      - "CF8M"
+  - canonical: "ASTM A351 CF8"
+    aliases:
+      - "ASTM A351 Gr. CF8"
+      - "ASTM A351 Gr CF8"
+      - "ASTM A351 Grade CF8"
+      - "ASTM A351 CF8"
+      - "A351 CF8"
+      - "A351-CF8"
+      - "CF8"
+  - canonical: "ASTM A487 CA6NM"
+    aliases:
+      - "ASTM A487 Gr. CA6NM"
+      - "ASTM A487 Grade CA6NM"
+      - "ASTM A487 CA6NM"
+      - "A487 CA6NM"
+      - "CA6NM"
+
+# Generic material families with no grade -> UNCLEAR ("no grade stated").
+vague_terms:
+  - "cast steel"
+  - "carbon steel"
+  - "stainless steel"
+  - "cast iron"
+  - "alloy steel"
+  - "duplex"

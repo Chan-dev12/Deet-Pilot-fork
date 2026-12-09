@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Design tokens (Tailwind v4 CSS-first). Neutral slate palette, one accent, status colours
+   that are ALWAYS paired with an icon and a text label in components. */
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-accent: var(--color-blue-700);
+  --color-accent-hover: var(--color-blue-800);
+  --color-accent-soft: var(--color-blue-50);
+
+  --color-ok: var(--color-green-700);
+  --color-ok-soft: var(--color-green-50);
+  --color-bad: var(--color-red-700);
+  --color-bad-soft: var(--color-red-50);
+  --color-warn: var(--color-amber-700);
+  --color-warn-soft: var(--color-amber-50);
+  --color-neutral: var(--color-slate-600);
+  --color-neutral-soft: var(--color-slate-100);
+
+  --color-surface: var(--color-white);
+  --color-canvas: var(--color-slate-50);
+  --color-line: var(--color-slate-200);
+  --color-ink: var(--color-slate-900);
+  --color-muted: var(--color-slate-500);
+
+  --text-xxs: 0.6875rem;
+  --text-xxs--line-height: 1rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans text-sm antialiased;
+    min-width: 1024px;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+
+  code,
+  pre {
+    @apply font-mono;
+  }
+}

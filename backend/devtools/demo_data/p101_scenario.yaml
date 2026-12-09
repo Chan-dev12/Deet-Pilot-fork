@@ -1,0 +1,423 @@
+# P-101 synthetic demonstration scenario (DataSheet Pilot dataset v1).
+#
+# EVERYTHING HERE IS SYNTHETIC. Process values are demonstration assumptions (DA-011); the casing,
+# impeller and shaft materials are demonstration assumptions (DA-002, DA-011). None of it is real
+# project data, and no text is copied from any licensed standard.
+#
+# Numbers are written as quoted strings so YAML never turns them into floats. A table row is written
+# as a numeric cell when it has a unit or `numeric: true`.
+# Labels must be exact label synonyms from backend/config/field_schema/centrifugal_pump.v1.yaml.
+# Gold values below are written by hand (not computed by product code) so a conversion bug in the
+# product cannot cancel itself out.
+
+dataset: datasheet-pilot-synthetic-v1
+banner: "SYNTHETIC – generated demonstration data (DataSheet Pilot)"
+project: DSP-DEMO
+equipment_tag: P-101
+fixed_timestamp: "2026-01-01T00:00:00Z"
+regenerate_command: "backend/.venv/Scripts/python -m app.cli gen-demo-data"
+
+tables:
+  pds_p101:
+    header: [Parameter, Value, Unit]
+    rows:
+      - {section: GENERAL INFORMATION}
+      - {field: service_description, label: Service, value: Crude transfer}
+      - {field: pump_type, label: Pump type, value: "Horizontal, overhung, single stage"}
+      - {field: applicable_standard, label: Applicable standard, value: API 610 12th edition}
+      - {field: hazardous_area_classification, label: Hazardous area classification,
+         value: "Zone 2, gas group IIA, T3"}
+      - {section: HYDRAULIC PERFORMANCE}
+      - {field: normal_flow, label: Normal flow, value: "100", unit: "m³/h"}
+      - {field: differential_head_rated, label: Differential head, value: "85", unit: m}
+      - {field: rated_flow, label: Rated flow, value: "528", unit: USgpm}
+      - {field: npsh_available, label: NPSH available, value: "6.5", unit: m}
+      - {section: OPERATING CONDITIONS}
+      - {field: pumped_liquid, label: Pumped liquid, value: Crude oil}
+      - {field: operating_temperature, label: Operating temperature, value: "40", unit: "°C"}
+      - {field: operating_temperature_max, label: Operating temperature (max), value: "60",
+         unit: "°C"}
+      - {field: specific_gravity, label: Specific gravity, value: "0.85", numeric: true}
+      - {field: viscosity_dynamic, label: Viscosity, value: "5", unit: cP}
+      - {field: vapour_pressure, label: Vapour pressure, value: "0.35", unit: bar a}
+      - {field: suction_pressure_rated, label: Suction pressure, value: "1.5", unit: bar g}
+      - {field: discharge_pressure_rated, label: Discharge pressure, value: "9.5", unit: bar g}
+      - {section: DESIGN CONDITIONS}
+      - {field: design_pressure, label: Design pressure, value: "16", unit: bar g}
+      - {field: design_temperature, label: Design temperature, value: "80", unit: "°C"}
+      - {section: SHAFT SEALING}
+      - {field: seal_type, label: Seal type, value: "Mechanical seal, dual pressurised"}
+      - {field: seal_plan, label: Seal plan, value: API 682 Plan 53B}
+      - {section: DRIVER AND MOTOR}
+      - {field: driver_type, label: Driver type, value: Electric motor}
+      - {field: motor_rated_power, label: Motor rated power, value: "30", unit: kW}
+      - {field: motor_voltage, label: Voltage, value: "415", unit: V}
+      - {field: motor_frequency, label: Frequency, value: "50", unit: Hz}
+      - {field: motor_enclosure_ip, label: Motor enclosure, value: IP55}
+
+  vendor_b:
+    header: [Parameter, Offered value, Unit]
+    rows:
+      - {field: rated_flow, label: Rated flow, value: "120", unit: "m³/h"}
+      - {field: differential_head_rated, label: Differential head, value: "85", unit: m}
+      - {field: rated_speed, label: Rated speed, value: "2950", unit: rpm}
+      - {field: efficiency_rated, label: Efficiency, value: "74", unit: "%"}
+      - {field: npsh_required, label: NPSH required, value: "4.1", unit: m}
+      - {field: seal_plan, label: Seal plan, value: Plan 53B}
+      - {field: casing_material, label: Casing material, value: ASTM A216 Gr. WCB}
+      - {field: hydrotest_requirement, label: Hydrostatic test, value: "1.5 × MAWP"}
+      - {field: motor_rated_power, label: Motor rated power, value: "30", unit: kW}
+      - {field: motor_enclosure_ip, label: Motor enclosure, value: IP54}
+
+  vendor_c:
+    header: [Parameter, Offered value, Unit]
+    rows:
+      - {field: equipment_tag, label: Equipment tag, value: P-101}
+      - {field: rated_flow, label: Rated flow, value: "530", unit: USgpm}
+      - {field: differential_head_rated, label: Differential head, value: "85", unit: m}
+      - {field: rated_speed, label: Rated speed, value: "2960", unit: rpm}
+      - {field: seal_plan, label: Seal plan, value: API 682 Plan 53B}
+      - {field: casing_material, label: Casing material, value: ASTM A351 Gr. CF8M}
+      - {field: hydrotest_pressure, label: Hydrotest pressure, value: "30", unit: bar g}
+      - {field: motor_rated_power, label: Motor rated power, value: "30", unit: kW}
+      - {field: motor_enclosure_ip, label: Motor enclosure, value: IP55}
+
+documents:
+  # ------------------------------------------------------------------ inputs
+  - id: pds_xlsx
+    path: inputs/PDS_P-101.xlsx
+    format: xlsx
+    role: pds
+    purpose: Process Data Sheet for P-101 (Excel path of the demo). Rated flow is Sheet1!C14.
+    title: "PROCESS DATA SHEET – CENTRIFUGAL PUMP"
+    sheet: Sheet1
+    preamble:
+      - {label: Project, value: DSP-DEMO}
+      - {field: equipment_tag, label: Equipment tag, value: P-101}
+    table: pds_p101
+    notes:
+      - "All process values are synthetic demonstration assumptions (DA-011)."
+
+  - id: pds_pdf
+    path: inputs/PDS_P-101.pdf
+    format: pdf_table
+    role: pds
+    purpose: The same Process Data Sheet as a text PDF with a ruled table (PDF path of the demo).
+    title: "PROCESS DATA SHEET – CENTRIFUGAL PUMP"
+    subtitle: "Project DSP-DEMO · Equipment P-101"
+    preamble:
+      - {field: equipment_tag, label: Equipment tag, value: P-101}
+    table: pds_p101
+    notes:
+      - "All process values are synthetic demonstration assumptions (DA-011)."
+
+  - id: project_spec
+    path: inputs/ProjectSpec_P-101.pdf
+    format: pdf_lines
+    role: project_spec
+    purpose: >-
+      Project specification excerpt. Source of the hydrostatic test requirement; also restates
+      rated flow and design pressure (both agree with the PDS).
+    title: "PROJECT SPECIFICATION – CENTRIFUGAL PUMPS (EXCERPT)"
+    lines:
+      - {text: "Project DSP-DEMO · Document PS-DSP-DEMO-001 · Revision A (synthetic)"}
+      - {text: "1 Scope", style: heading, gap_before: 1}
+      - {text: "This synthetic excerpt states purchaser requirements for demonstration pump P-101."}
+      - {field: equipment_tag, text: "Equipment tag: P-101"}
+      - {field: applicable_standard, text: "Applicable standard: API 610 12th edition"}
+      - {text: "2 Performance", style: heading, gap_before: 1}
+      - {field: rated_flow, text: "Rated flow: 120 m³/h"}
+      - {field: performance_test, text: "Performance test: witnessed"}
+      - {text: "3 Design", style: heading, gap_before: 1}
+      - {field: design_pressure, text: "Design pressure: 16 bar g"}
+      - {text: "4 Testing", style: heading, gap_before: 1}
+      - {field: hydrotest_requirement, text: "Hydrostatic test: 1.5 × MAWP"}
+      - {text: "5 Note", style: heading, gap_before: 1}
+      - {text: "These requirements are synthetic demonstration values (DA-011)."}
+      - {text: "They are written for this demo and are not taken from any standard."}
+
+  - id: material_spec
+    path: inputs/MaterialSpec_P-101.pdf
+    format: pdf_lines
+    role: material_spec
+    purpose: >-
+      Material specification page carrying the DA-002 casing material requirement (and the
+      synthetic impeller and shaft materials, DA-011) so they are extracted with a real source link.
+    title: "MATERIAL SPECIFICATION – PUMP P-101"
+    lines:
+      - {text: "DEMONSTRATION ASSUMPTION DA-002 – SYNTHETIC", style: heading, gap_before: 1}
+      - {field: equipment_tag, text: "Equipment tag: P-101"}
+      - {field: casing_material, text: "Casing material: ASTM A216 Gr. WCB"}
+      - {field: impeller_material, text: "Impeller material: ASTM A487 Gr. CA6NM"}
+      - {field: shaft_material, text: "Shaft material: AISI 4140"}
+      - {text: "These materials are demonstration assumptions (DA-002, DA-011),", gap_before: 1}
+      - {text: "not mentor-approved requirements. An engineer must confirm or replace them"}
+      - {text: "before approving the MDS (open question OQ-03)."}
+
+  # ------------------------------------------------------------------ vendor offers
+  - id: vendor_a
+    path: offers/VendorA_Offer_P-101.pdf
+    format: pdf_lines
+    role: vendor_offer
+    vendor: A
+    purpose: >-
+      Vendor A offer (worked example). Flow 115 m³/h, Plan 53A, no casing material stated,
+      hydrotest without a number, motor 30 kW IP55.
+    title: "VENDOR A – TECHNICAL OFFER FOR PUMP P-101"
+    lines:
+      - {text: "Offer reference VA-P101-01 · Synthetic vendor, not a real company"}
+      - {field: equipment_tag, text: "Equipment tag: P-101", gap_before: 1}
+      - {field: pump_type, text: "Pump type: Horizontal, overhung, single stage"}
+      - {field: rated_flow, text: "Rated flow: 115 m³/h at rated head"}
+      - {field: differential_head_rated, text: "Differential head: 85 m"}
+      - {field: rated_speed, text: "Rated speed: 2950 rpm"}
+      - {field: npsh_required, text: "NPSH required: 4.2 m"}
+      - {field: seal_plan, text: "Seal plan: API Plan 53A"}
+      - {field: casing_split, text: "Casing design: radially split"}
+      - {field: hydrotest_requirement, text: "Hydrostatic test: as per manufacturer's standard"}
+      - {field: motor_rated_power, text: "Motor rated power: 30 kW"}
+      - {field: motor_enclosure_ip, text: "Motor enclosure: IP55"}
+
+  - id: vendor_b
+    path: offers/VendorB_Offer_P-101.xlsx
+    format: xlsx
+    role: vendor_offer
+    vendor: B
+    purpose: >-
+      Vendor B offer as an Excel table. Compliant on flow, seal, casing and hydrotest; motor
+      enclosure IP54 deviates.
+    title: "VENDOR B – TECHNICAL OFFER FOR PUMP P-101"
+    sheet: Offer
+    preamble:
+      - {label: Offer reference, value: VB-P101-01}
+      - {field: equipment_tag, label: Equipment tag, value: P-101}
+    table: vendor_b
+    notes:
+      - "Synthetic vendor, not a real company."
+
+  - id: vendor_c
+    path: offers/VendorC_Offer_P-101.pdf
+    format: pdf_table
+    role: vendor_offer
+    vendor: C
+    purpose: >-
+      Vendor C offer as a ruled PDF table. 530 USgpm, Plan 53B, CF8M casing (deviates), hydrotest
+      pressure 30 bar g with no MAWP stated (unclear), motor 30 kW IP55.
+    title: "VENDOR C – TECHNICAL OFFER FOR PUMP P-101"
+    subtitle: "Offer reference VC-P101-01 · Synthetic vendor, not a real company"
+    table: vendor_c
+
+  - id: vendor_d
+    path: offers/VendorD_Offer_P-101.pdf
+    format: pdf_lines
+    role: vendor_offer
+    vendor: D
+    purpose: >-
+      Vendor D offer with hedged wording (approx., or equivalent, generic material); hydrotest
+      and motor are compliant.
+    title: "VENDOR D – TECHNICAL OFFER FOR PUMP P-101"
+    lines:
+      - {text: "Offer reference VD-P101-01 · Synthetic vendor, not a real company"}
+      - {field: equipment_tag, text: "Equipment tag: P-101", gap_before: 1}
+      - {field: rated_flow, text: "Rated flow: 120 m³/h approx."}
+      - {field: differential_head_rated, text: "Differential head: 85 m"}
+      - {field: seal_plan, text: "Seal plan: Plan 53B or equivalent"}
+      - {field: casing_material, text: "Casing material: cast steel"}
+      - {field: hydrotest_requirement, text: "Hydrostatic test: 1.5 × MAWP"}
+      - {field: motor_rated_power, text: "Motor rated power: 30 kW"}
+      - {field: motor_enclosure_ip, text: "Motor enclosure: IP55"}
+
+  # ------------------------------------------------------------------ seeded-issue variants
+  - id: var_conflict
+    base: project_spec
+    path: variants/PDS_P-101_conflict_ProjectSpec.pdf
+    purpose: >-
+      Project specification variant stating design pressure 18 bar g. Upload it with
+      inputs/PDS_P-101.xlsx (16 bar g) to exercise conflict detection.
+    variant_note: "Test variant: design pressure differs from the PDS (conflict detection)."
+    edits:
+      - {op: set_line, field: design_pressure, text: "Design pressure: 18 bar g"}
+    use_with: [inputs/PDS_P-101.xlsx]
+    expected_detection:
+      - mechanism: conflict_detection
+        field: design_pressure
+        detail: "16 bar g (PDS_P-101.xlsx) vs 18 bar g (this file); intervals do not overlap (DA-008)."
+
+  - id: var_missing
+    base: pds_xlsx
+    path: variants/PDS_P-101_missing.xlsx
+    purpose: PDS variant with the seal plan row removed.
+    variant_note: "Test variant: seal plan row removed (missing-required detection)."
+    edits:
+      - {op: remove_field, field: seal_plan}
+    expected_detection:
+      - mechanism: missing_required_detection
+        field: seal_plan
+        detail: "Seal plan is required (DA-007) and has no source in this file."
+
+  - id: var_ambiguous
+    base: pds_xlsx
+    path: variants/PDS_P-101_ambiguous_units.xlsx
+    purpose: PDS variant with an ambiguous flow unit and a pressure without gauge/absolute basis.
+    variant_note: "Test variant: bare gpm and bare bar (ambiguous unit / pressure basis)."
+    edits:
+      - {op: set_unit, field: rated_flow, unit: gpm}
+      - {op: set_unit, field: discharge_pressure_rated, unit: bar}
+    expected_detection:
+      - mechanism: ambiguous_unit
+        field: rated_flow
+        detail: "Bare 'gpm' is ambiguous (US or imperial gallons) and is not converted (D9, DA-015)."
+      - mechanism: ambiguous_pressure_basis
+        field: discharge_pressure_rated
+        detail: "Bare 'bar' on a gauge field states no basis and is not converted (D9, DA-015)."
+
+  - id: var_unit_swap
+    base: pds_xlsx
+    path: variants/PDS_P-101_unit_swap.xlsx
+    purpose: PDS variant with a kinematic viscosity unit on the dynamic viscosity field.
+    variant_note: "Test variant: cSt on the dynamic viscosity field (incompatible unit)."
+    edits:
+      - {op: set_unit, field: viscosity_dynamic, unit: cSt}
+    expected_detection:
+      - mechanism: incompatible_unit
+        field: viscosity_dynamic
+        detail: "cSt is kinematic viscosity; the field is dynamic viscosity, so no conversion."
+
+  - id: var_scanned
+    base: pds_pdf
+    format: pdf_scanned
+    path: variants/PDS_P-101_scanned.pdf
+    purpose: Image-only PDF page (no text layer) simulating a scanned PDS.
+    variant_note: "Test variant: image-only page, no text layer (scanned page)."
+    expected_detection:
+      - mechanism: scanned_page
+        field: null
+        detail: "Page 1 has no text layer; flagged 'OCR not available in MVP'."
+
+gold:
+  mds:
+    equipment_tag:
+      sources:
+        - {doc: pds_xlsx, original_value: P-101}
+      corroborated_by: [project_spec, material_spec]
+    service_description:
+      sources: [{doc: pds_xlsx, original_value: Crude transfer}]
+    pump_type:
+      sources: [{doc: pds_xlsx, original_value: "Horizontal, overhung, single stage"}]
+    applicable_standard:
+      sources: [{doc: pds_xlsx, original_value: API 610 12th edition}]
+      corroborated_by: [project_spec]
+    hazardous_area_classification:
+      sources: [{doc: pds_xlsx, original_value: "Zone 2, gas group IIA, T3"}]
+    pumped_liquid:
+      sources: [{doc: pds_xlsx, original_value: Crude oil}]
+    operating_temperature:
+      sources: [{doc: pds_xlsx, original_value: "40", original_unit: "°C"}]
+    operating_temperature_max:
+      sources: [{doc: pds_xlsx, original_value: "60", original_unit: "°C"}]
+    specific_gravity:
+      sources: [{doc: pds_xlsx, original_value: "0.85"}]
+    viscosity_dynamic:
+      sources: [{doc: pds_xlsx, original_value: "5", original_unit: cP}]
+    vapour_pressure:
+      sources: [{doc: pds_xlsx, original_value: "0.35", original_unit: bar a}]
+      pressure_basis: absolute
+    suction_pressure_rated:
+      sources: [{doc: pds_xlsx, original_value: "1.5", original_unit: bar g}]
+      pressure_basis: gauge
+    discharge_pressure_rated:
+      sources: [{doc: pds_xlsx, original_value: "9.5", original_unit: bar g}]
+      pressure_basis: gauge
+    npsh_available:
+      sources: [{doc: pds_xlsx, original_value: "6.5", original_unit: m}]
+    rated_flow:
+      sources:
+        - {doc: pds_xlsx, original_value: "528", original_unit: USgpm}
+      corroborated_by: [project_spec]
+      normalised_value: "119.921845317"
+      normalised_unit: "m³/h"
+      proposed_mds_display: "120 m³/h"
+      derivation:
+        rule_id: DRV-FLOW-001
+        assumption: DA-001
+        explanation: "528 USgpm × 0.22712470704 = 119.921845317 m³/h; rounded to 0 dp (ROUND_HALF_UP) = 120 m³/h"
+        engineer_action: accept the proposal
+    normal_flow:
+      sources: [{doc: pds_xlsx, original_value: "100", original_unit: "m³/h"}]
+    differential_head_rated:
+      sources: [{doc: pds_xlsx, original_value: "85", original_unit: m}]
+    design_pressure:
+      sources: [{doc: pds_xlsx, original_value: "16", original_unit: bar g}]
+      corroborated_by: [project_spec]
+      pressure_basis: gauge
+    design_temperature:
+      sources: [{doc: pds_xlsx, original_value: "80", original_unit: "°C"}]
+    casing_material:
+      sources: [{doc: material_spec, original_value: ASTM A216 Gr. WCB}]
+      demo_assumptions: [DA-002]
+    impeller_material:
+      sources: [{doc: material_spec, original_value: ASTM A487 Gr. CA6NM}]
+    shaft_material:
+      sources: [{doc: material_spec, original_value: AISI 4140}]
+    seal_type:
+      sources: [{doc: pds_xlsx, original_value: "Mechanical seal, dual pressurised"}]
+    seal_plan:
+      sources: [{doc: pds_xlsx, original_value: API 682 Plan 53B}]
+      expected_text_value: Plan 53B
+    driver_type:
+      sources: [{doc: pds_xlsx, original_value: Electric motor}]
+    motor_rated_power:
+      sources: [{doc: pds_xlsx, original_value: "30", original_unit: kW}]
+    motor_voltage:
+      sources: [{doc: pds_xlsx, original_value: "415", original_unit: V}]
+    motor_frequency:
+      sources: [{doc: pds_xlsx, original_value: "50", original_unit: Hz}]
+    motor_enclosure_ip:
+      sources: [{doc: pds_xlsx, original_value: IP55}]
+      expected_text_value: IP55
+    hydrotest_requirement:
+      sources: [{doc: project_spec, original_value: "1.5 × MAWP"}]
+      expected_text_value: "1.5 × MAWP"
+      expression_multiplier: "1.5"
+    performance_test:
+      sources: [{doc: project_spec, original_value: witnessed}]
+
+  vendors:
+    items: [rated_flow, seal_plan, casing_material, hydrotest, motor]
+    tbe_config:
+      assumption: DA-010
+      weights: {technical_compliance: "50", deviation: "30", completeness: "20"}
+      severity_weights: {critical: "1.0", major: "0.6", minor: "0.3"}
+      completeness_credit: {compliant: "1", deviating: "1", unclear: "0.5", missing: "0"}
+      item_importance: "1"
+    proposed_severity_by_item:  # DA-009
+      rated_flow: major
+      seal_plan: major
+      casing_material: major
+      hydrotest: major
+      motor: minor
+    by_vendor:
+      A:
+        doc: vendor_a
+        classes: [deviating, deviating, missing, unclear, compliant]
+        clarifications:
+          - "Please confirm 120 m³/h at rated head or submit a revised performance curve."
+          - "Please confirm Plan 53B can be supplied, or justify Plan 53A."
+          - "Please state the casing material and grade offered."
+          - "Please state the hydrotest pressure in bar g."
+          - "No clarification needed."
+        flow_explanation: "Vendor flow is 4.17% below the required rated flow"
+        flow_rule_text: "Rule: offered ≥ required (4.2% short)"
+        tbe: {technical_compliance: "20.00", deviation: "76.00", completeness: "70.00", total: "46.80"}
+      B:
+        doc: vendor_b
+        classes: [compliant, compliant, compliant, compliant, deviating]
+        tbe: {technical_compliance: "80.00", deviation: "94.00", completeness: "100.00", total: "88.20"}
+      C:
+        doc: vendor_c
+        classes: [compliant, compliant, deviating, unclear, compliant]
+        tbe: {technical_compliance: "60.00", deviation: "88.00", completeness: "90.00", total: "74.40"}
+      D:
+        doc: vendor_d
+        classes: [unclear, unclear, unclear, compliant, compliant]
+        tbe: {technical_compliance: "40.00", deviation: "100.00", completeness: "70.00", total: "64.00"}

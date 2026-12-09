@@ -1,0 +1,166 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC – generated demonstration data (DataSheet Pilot)",
+  "equipment_tag": "P-101",
+  "description": "Expected compliance classes per deck item, Vendor A's exact clarification texts, and TBE scores with the default configuration when every result and every proposed severity is confirmed as proposed. Technical evaluation only — not a commercial selection. Scores stay Provisional and unranked until confirmed (P13).",
+  "items": [
+    "rated_flow",
+    "seal_plan",
+    "casing_material",
+    "hydrotest",
+    "motor"
+  ],
+  "tbe_config": {
+    "assumption": "DA-010",
+    "weights": {
+      "technical_compliance": "50",
+      "deviation": "30",
+      "completeness": "20"
+    },
+    "severity_weights": {
+      "critical": "1.0",
+      "major": "0.6",
+      "minor": "0.3"
+    },
+    "completeness_credit": {
+      "compliant": "1",
+      "deviating": "1",
+      "unclear": "0.5",
+      "missing": "0"
+    },
+    "item_importance": "1"
+  },
+  "proposed_severity_by_item": {
+    "rated_flow": "major",
+    "seal_plan": "major",
+    "casing_material": "major",
+    "hydrotest": "major",
+    "motor": "minor"
+  },
+  "vendors": {
+    "A": {
+      "document": "offers/VendorA_Offer_P-101.pdf",
+      "classes_in_order": [
+        "deviating",
+        "deviating",
+        "missing",
+        "unclear",
+        "compliant"
+      ],
+      "classes": {
+        "rated_flow": "deviating",
+        "seal_plan": "deviating",
+        "casing_material": "missing",
+        "hydrotest": "unclear",
+        "motor": "compliant"
+      },
+      "proposed_deviations": [
+        {
+          "item": "rated_flow",
+          "proposed_severity": "major"
+        },
+        {
+          "item": "seal_plan",
+          "proposed_severity": "major"
+        }
+      ],
+      "clarifications": {
+        "rated_flow": "Please confirm 120 m³/h at rated head or submit a revised performance curve.",
+        "seal_plan": "Please confirm Plan 53B can be supplied, or justify Plan 53A.",
+        "casing_material": "Please state the casing material and grade offered.",
+        "hydrotest": "Please state the hydrotest pressure in bar g.",
+        "motor": "No clarification needed."
+      },
+      "flow_explanation": "Vendor flow is 4.17% below the required rated flow",
+      "flow_rule_text": "Rule: offered ≥ required (4.2% short)",
+      "tbe_scores": {
+        "technical_compliance": "20.00",
+        "deviation": "76.00",
+        "completeness": "70.00",
+        "total": "46.80"
+      }
+    },
+    "B": {
+      "document": "offers/VendorB_Offer_P-101.xlsx",
+      "classes_in_order": [
+        "compliant",
+        "compliant",
+        "compliant",
+        "compliant",
+        "deviating"
+      ],
+      "classes": {
+        "rated_flow": "compliant",
+        "seal_plan": "compliant",
+        "casing_material": "compliant",
+        "hydrotest": "compliant",
+        "motor": "deviating"
+      },
+      "proposed_deviations": [
+        {
+          "item": "motor",
+          "proposed_severity": "minor"
+        }
+      ],
+      "tbe_scores": {
+        "technical_compliance": "80.00",
+        "deviation": "94.00",
+        "completeness": "100.00",
+        "total": "88.20"
+      }
+    },
+    "C": {
+      "document": "offers/VendorC_Offer_P-101.pdf",
+      "classes_in_order": [
+        "compliant",
+        "compliant",
+        "deviating",
+        "unclear",
+        "compliant"
+      ],
+      "classes": {
+        "rated_flow": "compliant",
+        "seal_plan": "compliant",
+        "casing_material": "deviating",
+        "hydrotest": "unclear",
+        "motor": "compliant"
+      },
+      "proposed_deviations": [
+        {
+          "item": "casing_material",
+          "proposed_severity": "major"
+        }
+      ],
+      "tbe_scores": {
+        "technical_compliance": "60.00",
+        "deviation": "88.00",
+        "completeness": "90.00",
+        "total": "74.40"
+      }
+    },
+    "D": {
+      "document": "offers/VendorD_Offer_P-101.pdf",
+      "classes_in_order": [
+        "unclear",
+        "unclear",
+        "unclear",
+        "compliant",
+        "compliant"
+      ],
+      "classes": {
+        "rated_flow": "unclear",
+        "seal_plan": "unclear",
+        "casing_material": "unclear",
+        "hydrotest": "compliant",
+        "motor": "compliant"
+      },
+      "proposed_deviations": [],
+      "tbe_scores": {
+        "technical_compliance": "40.00",
+        "deviation": "100.00",
+        "completeness": "70.00",
+        "total": "64.00"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+# Demo assumptions register (mirrors docs/project-management/decision-log.md §3.1).
+# `fields` = MDS fields whose value or check depends on the assumption (shown as attention flags).
+version: 1
+assumptions:
+  - code: DA-001
+    text: "MDS rated flow rounded to 0 dp, ROUND_HALF_UP (DRV-FLOW-001): 528 USgpm -> 119.92 -> 120 m³/h; engineer accepts the proposal."
+    where: config/rules/derivation.yaml
+    fields: [rated_flow]
+  - code: DA-002
+    text: "P-101 casing material requirement 'ASTM A216 Gr. WCB' (synthetic MaterialSpec page labelled DA-002; never auto-filled)."
+    where: datasets/synthetic/v1/inputs/MaterialSpec_P-101.pdf
+    fields: [casing_material]
+  - code: DA-003
+    text: "Hydrotest check: stated factor, or test pressure ÷ vendor casing MAWP (same basis), must be ≥ the required factor 1.5."
+    where: config/compliance/items.yaml
+    fields: [hydrotest_requirement]
+  - code: DA-004
+    text: "Deck-row tolerances: flow offered ≥ required (0 %), motor kW equal, IP code exact."
+    where: config/compliance/items.yaml
+    fields: []
+  - code: DA-005
+    text: "Only the five deck compliance checks are active; all other fields are 'not checked'."
+    where: config/compliance/items.yaml
+    fields: []
+  - code: DA-006
+    text: "Confidence factor model v1 and low-confidence threshold 0.80."
+    where: config/extraction/confidence.yaml
+    fields: []
+  - code: DA-007
+    text: "Required-for-approval field list."
+    where: config/field_schema/centrifugal_pump.v1.yaml (required)
+    fields: []
+  - code: DA-008
+    text: "Value agreement: stated-precision intervals overlap after normalisation (no extra tolerance)."
+    where: app/engines/extraction
+    fields: []
+  - code: DA-009
+    text: "Deviation severity scale minor/major/critical; proposed defaults: flow, seal, casing, hydrotest major; motor minor."
+    where: config/compliance/items.yaml
+    fields: []
+  - code: DA-010
+    text: "TBE weights 50/30/20, severity weights 1.0/0.6/0.3, completeness credit UNCLEAR 0.5 / MISSING 0, item importance 1."
+    where: config/tbe/default.yaml
+    fields: []
+  - code: DA-011
+    text: "All synthetic P-101 process values not given in the proposal deck."
+    where: datasets/synthetic/v1
+    fields: []
+  - code: DA-012
+    text: "VAL-DP-001: design pressure ≥ rated discharge pressure (same basis)."
+    where: config/rules/validation.yaml
+    fields: [design_pressure]
+  - code: DA-013
+    text: "VAL-TEMP-001: maximum operating temperature ≤ design temperature."
+    where: config/rules/validation.yaml
+    fields: [design_temperature]
+  - code: DA-014
+    text: "Display precision per field."
+    where: config/field_schema/centrifugal_pump.v1.yaml (precision)
+    fields: []
+  - code: DA-015
+    text: "Unit policy: bare gpm, bare HP and unstated pressure basis are ambiguous; demo project sets hp_means = mechanical."
+    where: config/units/aliases.yaml + project settings
+    fields: []
+  - code: DA-016
+    text: "Blanket 'fully compliant' statements are not accepted as evidence."
+    where: config/compliance/phrases.yaml
+    fields: []
+  - code: DA-017
+    text: "Hedge, negation, vague-phrase and material-grade lexicons."
+    where: config/compliance/phrases.yaml, materials.yaml
+    fields: []

@@ -1,0 +1,29 @@
+# Deterministic confidence factor model (D7, DA-006). Demonstration values, editable; never random.
+# confidence = method_base x unit_status x value_recognised x multiple_values, quantized to 0.01 HALF_UP.
+# Every factor applied is stored in ExtractedCandidate.confidence_factors.
+version: 1.0.0
+assumption: DA-006
+low_confidence_threshold: "0.80"
+
+method_base:
+  excel_cell: "0.97"
+  pdf_table_cell: "0.94"
+  pdf_text_line: "0.90"
+  pattern_fallback: "0.75"
+  llm_structured: "0.72"
+
+# quantity fields only (NormalisedQuantity.status; "missing" = no unit written)
+unit_status:
+  ok: "1.0"
+  not_applicable: "1.0"
+  missing: "0.6"
+  ambiguous: "0.6"
+  unknown_unit: "0.5"
+  incompatible: "0.5"
+  not_numeric: "0.4"
+
+# designation / expression fields whose value text was not recognised
+value_not_recognised: "0.6"
+
+# more than one value of the field's quantity in one value text (e.g. a range)
+multiple_values: "0.7"

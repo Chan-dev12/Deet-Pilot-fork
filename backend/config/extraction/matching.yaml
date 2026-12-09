@@ -1,0 +1,13 @@
+# Generic label matching / pattern-fallback settings (no per-file or per-vendor logic).
+version: 1.0.0
+
+# Separators between a label and its value inside one text line or cell, tried at every position;
+# the split whose label part exactly matches a field label (after normalisation) wins (longest label).
+label_value_separators: [":", "=", "\t", " - ", " – "]
+# Two or more spaces also separate a label from its value.
+split_on_multiple_spaces: true
+
+# Pattern fallback (no AI): connector words allowed between a label and a number / code
+# ("The rated flow is 115 m³/h"). Text fields need an explicit ':' or '=' after the label.
+fallback_connectors: ["is", "are", "of", "shall be", "will be", "to be", "approx.", "approximately"]
+fallback_explicit_separators: [":", "="]

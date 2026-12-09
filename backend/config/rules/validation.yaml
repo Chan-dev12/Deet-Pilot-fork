@@ -1,0 +1,83 @@
+# Validation rules (VAL-*) for the centrifugal-pump MDS. Demonstration configuration, editable.
+# Every rule: id, version, name, description, check (type), params, severity (error|warning|info),
+# approval_status (system_check|demo_assumption|mentor_approved|proposed), reference (DA-/MRS-/OQ- code),
+# enabled. Rules with approval_status `proposed` are loaded and listed but NEVER executed (P9).
+#
+# Check types (implemented generically in app/engines/rules/validation.py):
+#   positive        params: fields (list)            -> each present field must be > 0
+#   compare_fields  params: left, right (lists: first present field is used), operator (>=, <=, >, <),
+#                           require_same_basis (bool) -> pressure basis must match, else not_evaluable
+kind: validation
+version: 1
+rules:
+  - id: VAL-POS-001
+    version: 1
+    name: Key quantities are positive
+    description: Rated flow, rated differential head, motor rated power and design pressure must be greater than zero when they are present.
+    check: positive
+    params:
+      fields: [rated_flow, differential_head_rated, motor_rated_power, design_pressure]
+    severity: error
+    approval_status: system_check
+    reference: null
+    enabled: true
+
+  - id: VAL-DP-001
+    version: 1
+    name: Design pressure not below rated discharge pressure
+    description: The casing design pressure must be at least the rated discharge pressure (same pressure basis).
+    check: compare_fields
+    params:
+      left: [design_pressure]
+      operator: ">="
+      right: [discharge_pressure_rated]
+      require_same_basis: true
+    severity: error
+    approval_status: demo_assumption
+    reference: DA-012
+    enabled: true
+
+  - id: VAL-TEMP-001
+    version: 1
+    name: Operating temperature within design temperature
+    description: The maximum operating temperature (or the normal operating temperature when no maximum is given) must not exceed the design temperature.
+    check: compare_fields
+    params:
+      left: [operating_temperature_max, operating_temperature]
+      operator: "<="
+      right: [design_temperature]
+      require_same_basis: false
+    severity: warning
+    approval_status: demo_assumption
+    reference: DA-013
+    enabled: true
+
+  - id: VAL-SUCT-001
+    version: 1
+    name: Suction pressure below discharge pressure
+    description: The rated suction pressure must be below the rated discharge pressure (same pressure basis).
+    check: compare_fields
+    params:
+      left: [suction_pressure_rated]
+      operator: "<"
+      right: [discharge_pressure_rated]
+      require_same_basis: true
+    severity: error
+    approval_status: system_check
+    reference: null
+    enabled: true
+
+  - id: VAL-NPSH-001
+    version: 1
+    name: NPSH margin (proposed, not active)
+    description: NPSH available should exceed NPSH required by a margin. The margin value is an open question for the mentor (OQ-23); until it is approved this rule does not run.
+    check: compare_fields
+    params:
+      left: [npsh_available]
+      operator: ">="
+      right: [npsh_required]
+      require_same_basis: false
+    severity: warning
+    approval_status: proposed
+    reference: OQ-23
+    enabled: true

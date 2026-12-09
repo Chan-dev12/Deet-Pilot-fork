@@ -1,0 +1,20 @@
+# Default TBE scoring configuration (DA-010). Demonstration assumption, editable per project; open
+# question OQ-09. Numbers are quoted so they load as exact Decimals (never floats).
+# TC = 100·Σw[compliant]/W; DS = 100·(1 − Σ_deviating w·severity/W); CO = 100·Σw·credit/W;
+# TOTAL = (weight_TC·TC + weight_DS·DS + weight_CO·CO)/100; W = Σ item importance (1 by default).
+version: 1
+approval_status: demo_assumption
+reference: DA-010
+weights:
+  technical_compliance: "50"
+  deviation: "30"
+  completeness: "20"
+severity_weights:
+  critical: "1.0"
+  major: "0.6"
+  minor: "0.3"
+completeness_credit:
+  compliant: "1"
+  deviating: "1"
+  unclear: "0.5"
+  missing: "0"

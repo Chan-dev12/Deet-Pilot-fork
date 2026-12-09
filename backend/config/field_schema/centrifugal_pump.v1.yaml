@@ -1,0 +1,458 @@
+# Centrifugal pump field schema — initial, configurable, NOT exhaustive and NOT an industry standard.
+# Required-field list = DA-007. Display precision = DA-014. Change via decision-log entry.
+#
+# value_type:
+#   quantity     number + unit from unit_set (normalised with Pint to the set's canonical unit)
+#   text         free text (canonical text = stripped original)
+#   designation  code matched by `designation.pattern`; canonical text = designation.format
+#   expression   e.g. "1.5 x MAWP" (multiplier of a reference field)
+#   integer      plain integer, no unit
+# party: purchaser | vendor | both   (vendor-only fields are not part of the MDS)
+# pressure_basis (pressure fields only): gauge | absolute | differential
+schema_key: centrifugal_pump
+version: 1.0.0
+label: "Centrifugal pump field schema v1.0.0 (demonstration, configurable, not exhaustive)"
+
+groups:
+  - {key: general_information, name: General information, order: 1}
+  - {key: operating_conditions, name: Operating conditions, order: 2}
+  - {key: hydraulic_performance, name: Hydraulic performance, order: 3}
+  - {key: design_conditions, name: Design conditions, order: 4}
+  - {key: mechanical_construction, name: Mechanical construction, order: 5}
+  - {key: materials_of_construction, name: Materials of construction, order: 6}
+  - {key: shaft_sealing, name: Shaft sealing, order: 7}
+  - {key: bearings_and_lubrication, name: Bearings and lubrication, order: 8}
+  - {key: driver_and_motor, name: Driver and motor, order: 9}
+  - {key: testing_and_inspection, name: Testing and inspection, order: 10}
+  - {key: documentation_requirements, name: Documentation requirements, order: 11}
+
+fields:
+  # 1 general_information
+  - key: equipment_tag
+    name: Equipment tag
+    group: general_information
+    value_type: text
+    required: true
+    party: both
+    labels: ["equipment tag", "item no", "item number", "tag no", "tag number", "pump tag"]
+  - key: service_description
+    name: Service
+    group: general_information
+    value_type: text
+    required: true
+    party: purchaser
+    labels: ["service", "service description", "duty"]
+  - key: pump_type
+    name: Pump type
+    group: general_information
+    value_type: text
+    required: true
+    party: both
+    labels: ["pump type", "type of pump"]
+  - key: applicable_standard
+    name: Applicable pump standard
+    group: general_information
+    value_type: text
+    required: true
+    party: both
+    labels: ["applicable standard", "pump standard", "design standard", "applicable code"]
+  - key: pumps_operating_standby
+    name: Pumps operating / standby
+    group: general_information
+    value_type: text
+    required: false
+    party: purchaser
+    labels: ["operating / standby", "no. of pumps", "number of pumps", "pumps operating/standby"]
+  - key: hazardous_area_classification
+    name: Hazardous area classification
+    group: general_information
+    value_type: text
+    required: false
+    party: purchaser
+    labels: ["hazardous area classification", "area classification", "hazardous area"]
+
+  # 2 operating_conditions
+  - key: pumped_liquid
+    name: Pumped liquid
+    group: operating_conditions
+    value_type: text
+    required: true
+    party: purchaser
+    labels: ["pumped liquid", "liquid", "fluid", "pumped fluid", "liquid handled"]
+  - key: operating_temperature
+    name: Operating temperature (normal)
+    group: operating_conditions
+    value_type: quantity
+    unit_set: TEMPERATURE
+    precision: 1
+    required: true
+    party: purchaser
+    labels: ["operating temperature", "pumping temperature", "operating temperature (normal)", "normal temperature"]
+  - key: operating_temperature_max
+    name: Operating temperature (max)
+    group: operating_conditions
+    value_type: quantity
+    unit_set: TEMPERATURE
+    precision: 1
+    required: false
+    party: purchaser
+    labels: ["operating temperature (max)", "maximum operating temperature", "max operating temperature", "max. operating temperature"]
+  - key: specific_gravity
+    name: Specific gravity at operating temperature
+    group: operating_conditions
+    value_type: quantity
+    unit_set: DIMENSIONLESS
+    precision: 3
+    required: true
+    party: purchaser
+    labels: ["specific gravity", "sg", "relative density"]
+  - key: viscosity_dynamic
+    name: Viscosity (dynamic)
+    group: operating_conditions
+    value_type: quantity
+    unit_set: VISCOSITY_DYNAMIC
+    precision: 2
+    required: false
+    party: purchaser
+    labels: ["viscosity", "dynamic viscosity", "viscosity (dynamic)"]
+  - key: vapour_pressure
+    name: Vapour pressure at operating temperature
+    group: operating_conditions
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: absolute
+    precision: 3
+    required: true
+    party: purchaser
+    labels: ["vapour pressure", "vapor pressure"]
+  - key: suction_pressure_rated
+    name: Suction pressure (rated)
+    group: operating_conditions
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: gauge
+    precision: 2
+    required: true
+    party: purchaser
+    labels: ["suction pressure", "suction pressure (rated)", "rated suction pressure"]
+  - key: discharge_pressure_rated
+    name: Discharge pressure (rated)
+    group: operating_conditions
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: gauge
+    precision: 2
+    required: true
+    party: purchaser
+    labels: ["discharge pressure", "discharge pressure (rated)", "rated discharge pressure"]
+  - key: differential_pressure
+    name: Differential pressure
+    group: operating_conditions
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: differential
+    precision: 2
+    required: false
+    party: purchaser
+    labels: ["differential pressure"]
+  - key: npsh_available
+    name: NPSH available
+    group: operating_conditions
+    value_type: quantity
+    unit_set: LENGTH_HEAD
+    precision: 2
+    required: true
+    party: purchaser
+    labels: ["npsh available", "npsha", "npsh a", "net positive suction head available"]
+
+  # 3 hydraulic_performance
+  - key: rated_flow
+    name: Rated flow
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: FLOW
+    precision: 1
+    required: true
+    party: both
+    labels: ["rated flow", "rated capacity", "capacity (rated)", "flow (rated)", "rated flow rate", "rated flow at rated head"]
+  - key: normal_flow
+    name: Normal flow
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: FLOW
+    precision: 1
+    required: false
+    party: purchaser
+    labels: ["normal flow", "normal capacity"]
+  - key: differential_head_rated
+    name: Differential head (rated)
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: LENGTH_HEAD
+    precision: 1
+    required: true
+    party: both
+    labels: ["differential head", "rated head", "differential head (rated)", "total differential head", "head"]
+  - key: rated_speed
+    name: Rated speed
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: SPEED
+    precision: 0
+    required: false
+    party: vendor
+    labels: ["rated speed", "pump speed", "speed"]
+  - key: efficiency_rated
+    name: Efficiency at rated point
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: PERCENT
+    precision: 1
+    required: false
+    party: vendor
+    labels: ["efficiency", "pump efficiency", "efficiency at rated point"]
+  - key: npsh_required
+    name: NPSH required at rated flow
+    group: hydraulic_performance
+    value_type: quantity
+    unit_set: LENGTH_HEAD
+    precision: 2
+    required: false
+    party: vendor
+    labels: ["npsh required", "npshr", "npsh r", "net positive suction head required"]
+
+  # 4 design_conditions
+  - key: design_pressure
+    name: Design pressure (casing)
+    group: design_conditions
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: gauge
+    precision: 2
+    required: true
+    party: purchaser
+    labels: ["design pressure", "casing design pressure", "design pressure (casing)"]
+  - key: design_temperature
+    name: Design temperature
+    group: design_conditions
+    value_type: quantity
+    unit_set: TEMPERATURE
+    precision: 1
+    required: true
+    party: purchaser
+    labels: ["design temperature", "casing design temperature"]
+  - key: corrosion_allowance
+    name: Corrosion allowance
+    group: design_conditions
+    value_type: quantity
+    unit_set: LENGTH_SMALL
+    precision: 1
+    required: false
+    party: purchaser
+    labels: ["corrosion allowance", "c.a."]
+
+  # 5 mechanical_construction
+  - key: casing_mawp
+    name: Casing MAWP
+    group: mechanical_construction
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: gauge
+    precision: 2
+    required: false
+    party: vendor
+    labels: ["casing mawp", "mawp", "maximum allowable working pressure", "max. allowable working pressure"]
+  - key: casing_split
+    name: Casing split
+    group: mechanical_construction
+    value_type: text
+    required: false
+    party: both
+    labels: ["casing split", "casing design", "casing type"]
+  - key: suction_nozzle_size
+    name: Suction nozzle size
+    group: mechanical_construction
+    value_type: text
+    required: false
+    party: both
+    labels: ["suction nozzle size", "suction nozzle", "suction size"]
+  - key: discharge_nozzle_size
+    name: Discharge nozzle size
+    group: mechanical_construction
+    value_type: text
+    required: false
+    party: both
+    labels: ["discharge nozzle size", "discharge nozzle", "discharge size"]
+
+  # 6 materials_of_construction
+  - key: casing_material
+    name: Casing material and grade
+    group: materials_of_construction
+    value_type: text
+    required: true
+    party: both
+    labels: ["casing material", "material of casing", "casing moc", "moc casing", "material - casing", "casing (material)", "casing material and grade"]
+  - key: impeller_material
+    name: Impeller material
+    group: materials_of_construction
+    value_type: text
+    required: true
+    party: both
+    labels: ["impeller material", "material of impeller", "impeller moc", "material - impeller"]
+  - key: shaft_material
+    name: Shaft material
+    group: materials_of_construction
+    value_type: text
+    required: true
+    party: both
+    labels: ["shaft material", "material of shaft", "shaft moc", "material - shaft"]
+
+  # 7 shaft_sealing
+  - key: seal_type
+    name: Shaft seal type
+    group: shaft_sealing
+    value_type: text
+    required: true
+    party: both
+    labels: ["seal type", "shaft seal type", "shaft seal", "type of seal"]
+  - key: seal_plan
+    name: API 682 seal plan
+    group: shaft_sealing
+    value_type: designation
+    designation:
+      pattern: '(?i)\bplan\s*([0-9]{1,2}[a-z]?)\b'
+      format: "Plan {0}"
+      upper: true
+    required: true
+    party: both
+    labels: ["seal plan", "api 682 seal plan", "seal flush plan", "flush plan", "seal piping plan", "api plan"]
+  - key: seal_manufacturer
+    name: Seal manufacturer
+    group: shaft_sealing
+    value_type: text
+    required: false
+    party: vendor
+    labels: ["seal manufacturer", "seal make", "seal vendor"]
+
+  # 8 bearings_and_lubrication
+  - key: bearing_type
+    name: Bearing type
+    group: bearings_and_lubrication
+    value_type: text
+    required: false
+    party: both
+    labels: ["bearing type", "bearings", "type of bearings"]
+  - key: lubrication_method
+    name: Lubrication method
+    group: bearings_and_lubrication
+    value_type: text
+    required: false
+    party: both
+    labels: ["lubrication", "lubrication method", "lube"]
+
+  # 9 driver_and_motor
+  - key: driver_type
+    name: Driver type
+    group: driver_and_motor
+    value_type: text
+    required: true
+    party: both
+    labels: ["driver type", "driver", "type of driver"]
+  - key: motor_rated_power
+    name: Motor rated power
+    group: driver_and_motor
+    value_type: quantity
+    unit_set: POWER
+    precision: 1
+    required: true
+    party: both
+    labels: ["motor rated power", "motor power", "motor rating", "rated power", "motor output", "motor rated output"]
+  - key: motor_voltage
+    name: Motor voltage
+    group: driver_and_motor
+    value_type: quantity
+    unit_set: VOLTAGE
+    precision: 0
+    required: true
+    party: purchaser
+    labels: ["motor voltage", "voltage", "supply voltage"]
+  - key: motor_frequency
+    name: Supply frequency
+    group: driver_and_motor
+    value_type: quantity
+    unit_set: FREQUENCY
+    precision: 0
+    required: true
+    party: purchaser
+    labels: ["frequency", "supply frequency", "motor frequency"]
+  - key: motor_enclosure_ip
+    name: Motor enclosure protection (IP code)
+    group: driver_and_motor
+    value_type: designation
+    designation:
+      pattern: '(?i)\bIP\s*([0-9]{2})\b'
+      format: "IP{0}"
+      upper: true
+    required: true
+    party: both
+    labels: ["motor enclosure", "enclosure", "motor enclosure protection", "ip rating", "degree of protection", "motor protection", "enclosure protection"]
+
+  # 10 testing_and_inspection
+  - key: hydrotest_requirement
+    name: Hydrostatic test requirement
+    group: testing_and_inspection
+    value_type: expression
+    expression:
+      pattern: '(?i)([0-9]+(?:\.[0-9]+)?)\s*(?:x|×|\*|times)\s*(?:the\s+)?(?:casing\s+)?mawp'
+      reference_field: casing_mawp
+      format: "{0} × MAWP"
+    required: true
+    party: both
+    labels: ["hydrostatic test", "hydrotest", "hydro test", "hydrostatic test pressure", "hydrotest pressure requirement", "hydrostatic test requirement"]
+  - key: hydrotest_pressure
+    name: Hydrostatic test pressure (offered)
+    group: testing_and_inspection
+    value_type: quantity
+    unit_set: PRESSURE
+    pressure_basis: gauge
+    precision: 1
+    required: false
+    party: vendor
+    labels: ["hydrotest pressure", "hydrostatic test pressure", "test pressure"]
+  - key: performance_test
+    name: Performance test
+    group: testing_and_inspection
+    value_type: text
+    required: false
+    party: both
+    labels: ["performance test", "performance testing"]
+  - key: material_certification
+    name: Material certification
+    group: testing_and_inspection
+    value_type: text
+    required: false
+    party: both
+    labels: ["material certification", "material certificates", "mill certificates"]
+
+  # 11 documentation_requirements
+  - key: doc_vendor_datasheet
+    name: Completed vendor data sheet
+    group: documentation_requirements
+    value_type: text
+    required: false
+    party: purchaser
+    labels: ["vendor data sheet", "completed data sheet"]
+  - key: doc_performance_curve
+    name: Performance curve
+    group: documentation_requirements
+    value_type: text
+    required: false
+    party: purchaser
+    labels: ["performance curve", "pump curve"]
+  - key: doc_ga_drawing
+    name: General arrangement drawing
+    group: documentation_requirements
+    value_type: text
+    required: false
+    party: purchaser
+    labels: ["ga drawing", "general arrangement drawing", "general arrangement"]

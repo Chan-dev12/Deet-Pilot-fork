@@ -1,0 +1,116 @@
+# Compliance items (one matrix row each) and their atomic checks.
+# Demonstration assumptions (DA-004 tolerances, DA-005 only the five deck items are active, DA-009 proposed
+# severities, DA-003 hydrotest factor). Editable; open questions OQ-04, OQ-05, OQ-06, OQ-08, OQ-22.
+# An item is ACTIVE when enabled and its approval_status is not `proposed`.
+#
+# Check methods (generic, app/engines/compliance/):
+#   numeric_min        offered >= required × (1 − tolerance_pct/100), both in the canonical unit
+#   numeric_equal      offered == required after normalisation
+#   designation_match  set of codes (schema designation pattern) must be equal
+#   material_match     canonical grade (materials.yaml) must be equal
+#   expression_ratio   stated factor, or test pressure / reference pressure, >= required factor
+#
+# evidence: used only when the offer has no extracted candidate for the field. A row is evidence when it
+# contains at least one subject keyword AND one attribute keyword (an empty attribute list means the
+# subject alone is enough). Case-insensitive; a keyword is not preceded or followed by a letter.
+version: 1
+items:
+  - key: rated_flow
+    title: Rated flow
+    order: 1
+    enabled: true
+    approval_status: demo_assumption
+    references: [DA-004, DA-005]
+    proposed_severity: major
+    checks:
+      - id: CMP-FLOW-001
+        field_key: rated_flow
+        method: numeric_min
+        params:
+          tolerance_pct: "0"
+          offered_label: "Vendor flow"
+          required_label: "the required rated flow"
+        evidence:
+          subjects: [flow, capacity]
+          attributes: [rated]
+
+  - key: seal_plan
+    title: Mechanical seal
+    order: 2
+    enabled: true
+    approval_status: demo_assumption
+    references: [DA-004, DA-005]
+    proposed_severity: major
+    checks:
+      - id: CMP-SEAL-001
+        field_key: seal_plan
+        method: designation_match
+        params:
+          # Further codes of a combined plan ("Plan 11/53B"); OQ-22: exact set match for now.
+          continuation_pattern: '(?i)^\s*(?:/|\+|&|\band\b)\s*(?:plan\s*)?([0-9]{1,2}[a-z]?)\b'
+          combined_note: "combined plans must match exactly (OQ-22)"
+        evidence:
+          subjects: [seal, flush]
+          attributes: [plan]
+
+  - key: casing_material
+    title: Casing material
+    order: 3
+    enabled: true
+    approval_status: demo_assumption
+    references: [DA-002, DA-005]
+    proposed_severity: major
+    checks:
+      - id: CMP-CASING-001
+        field_key: casing_material
+        method: material_match
+        params: {}
+        evidence:
+          subjects: [casing]
+          attributes: [material, materials, moc, grade, astm]
+
+  - key: hydrotest
+    title: Hydrotest
+    order: 4
+    enabled: true
+    approval_status: demo_assumption
+    references: [DA-003, DA-005]
+    proposed_severity: major
+    checks:
+      - id: CMP-HYDRO-001
+        field_key: hydrotest_requirement
+        method: expression_ratio
+        params:
+          pressure_field: hydrotest_pressure
+          reference_field: casing_mawp
+          pressure_label: "Hydrotest pressure"
+          reference_label: "casing MAWP"
+          ratio_decimals: 2
+        evidence:
+          subjects: [hydrotest, hydro test, hydrostatic]
+          attributes: []
+
+  - key: motor
+    title: Motor
+    order: 5
+    enabled: true
+    approval_status: demo_assumption
+    references: [DA-004, DA-005]
+    proposed_severity: minor
+    checks:
+      - id: CMP-MOTOR-001
+        field_key: motor_rated_power
+        method: numeric_equal
+        params:
+          offered_label: "Vendor motor rated power"
+          required_label: "the required motor rated power"
+        evidence:
+          subjects: [motor]
+          attributes: [kw, power, rating, output, hp]
+      - id: CMP-MOTOR-002
+        field_key: motor_enclosure_ip
+        method: designation_match
+        params: {}
+        evidence:
+          subjects: [motor, enclosure]
+          attributes: [ip, enclosure, protection]

@@ -1,0 +1,192 @@
+{
+  "dataset": "datasheet-pilot-synthetic-v1",
+  "synthetic": true,
+  "notice": "SYNTHETIC – generated demonstration data (DataSheet Pilot)",
+  "project": "DSP-DEMO",
+  "equipment_tag": "P-101",
+  "generator": "backend/devtools/demo_data (generate.generate)",
+  "regenerate": "backend/.venv/Scripts/python -m app.cli gen-demo-data",
+  "fixed_timestamp": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4012b20ac9193ceba58fe42dfabb3303ffa44b9167cc5da149403195ffdbd7ac",
+      "bytes": 4858,
+      "format": "md",
+      "role": "readme",
+      "purpose": "Explains the synthetic dataset, how to regenerate it and the assumptions used."
+    },
+    {
+      "path": "gold/p101_mds_expected.json",
+      "sha256": "b471cb487b0971dabcb732fc723cc9ecfdb366a0b06060d29222510f17f91cd3",
+      "bytes": 35420,
+      "format": "json",
+      "role": "gold",
+      "purpose": "Expected P-101 MDS: original, normalised and proposed values with source locators."
+    },
+    {
+      "path": "gold/vendor_expectations.json",
+      "sha256": "c5459efd106cdbce06ab87176d5196e277545a6d96170dbc34520b2c0ea17d4d",
+      "bytes": 4522,
+      "format": "json",
+      "role": "gold",
+      "purpose": "Expected compliance classes, Vendor A clarifications and TBE totals per vendor."
+    },
+    {
+      "path": "inputs/MaterialSpec_P-101.pdf",
+      "sha256": "3bb37c42bccacca5312250d2e30511e9eadd9e658e1b0d9c1aadf32d035dcdba",
+      "bytes": 2333,
+      "format": "pdf_lines",
+      "role": "material_spec",
+      "purpose": "Material specification page carrying the DA-002 casing material requirement (and the synthetic impeller and shaft materials, DA-011) so they are extracted with a real source link."
+    },
+    {
+      "path": "inputs/PDS_P-101.pdf",
+      "sha256": "84254780e31f24673fc86e98fca479af314c490d3bd03221f47180cee4412506",
+      "bytes": 3499,
+      "format": "pdf_table",
+      "role": "pds",
+      "purpose": "The same Process Data Sheet as a text PDF with a ruled table (PDF path of the demo)."
+    },
+    {
+      "path": "inputs/PDS_P-101.xlsx",
+      "sha256": "e547a2c31a6aee3a8a3411dde2e86557509bb741b8ef0872d9a51dbec14626c7",
+      "bytes": 6536,
+      "format": "xlsx",
+      "role": "pds",
+      "purpose": "Process Data Sheet for P-101 (Excel path of the demo). Rated flow is Sheet1!C14."
+    },
+    {
+      "path": "inputs/ProjectSpec_P-101.pdf",
+      "sha256": "0a4cc5ce51ab3b07893da35d388127048ae06904b4fc3b2790abbd4093c3b69a",
+      "bytes": 2527,
+      "format": "pdf_lines",
+      "role": "project_spec",
+      "purpose": "Project specification excerpt. Source of the hydrostatic test requirement; also restates rated flow and design pressure (both agree with the PDS)."
+    },
+    {
+      "path": "offers/VendorA_Offer_P-101.pdf",
+      "sha256": "de5706aa02c4e4b1a9a224967dd7b0e3dd0ecc696216d8dd9c260c55b012820c",
+      "bytes": 2423,
+      "format": "pdf_lines",
+      "role": "vendor_offer",
+      "purpose": "Vendor A offer (worked example). Flow 115 m³/h, Plan 53A, no casing material stated, hydrotest without a number, motor 30 kW IP55.",
+      "vendor": "A"
+    },
+    {
+      "path": "offers/VendorB_Offer_P-101.xlsx",
+      "sha256": "919a9b35956479d31f49f35f891a42c729a93ba81b8df4c5ea31c24e77c2e40f",
+      "bytes": 5865,
+      "format": "xlsx",
+      "role": "vendor_offer",
+      "purpose": "Vendor B offer as an Excel table. Compliant on flow, seal, casing and hydrotest; motor enclosure IP54 deviates.",
+      "vendor": "B"
+    },
+    {
+      "path": "offers/VendorC_Offer_P-101.pdf",
+      "sha256": "f64af4db796e643a463f8cc1aebe6b284f036b7379965c178dc9ff1f2526aed7",
+      "bytes": 2745,
+      "format": "pdf_table",
+      "role": "vendor_offer",
+      "purpose": "Vendor C offer as a ruled PDF table. 530 USgpm, Plan 53B, CF8M casing (deviates), hydrotest pressure 30 bar g with no MAWP stated (unclear), motor 30 kW IP55.",
+      "vendor": "C"
+    },
+    {
+      "path": "offers/VendorD_Offer_P-101.pdf",
+      "sha256": "df0aa1c8eb78a02246e6f89b3c954d588913e30d9a8ea3a194118d8bc2a395ac",
+      "bytes": 2325,
+      "format": "pdf_lines",
+      "role": "vendor_offer",
+      "purpose": "Vendor D offer with hedged wording (approx., or equivalent, generic material); hydrotest and motor are compliant.",
+      "vendor": "D"
+    },
+    {
+      "path": "variants/PDS_P-101_ambiguous_units.xlsx",
+      "sha256": "67d901c82b491be654667af804a7918769018922c091e97d3568f12a79dfc460",
+      "bytes": 6613,
+      "format": "xlsx",
+      "role": "pds",
+      "purpose": "PDS variant with an ambiguous flow unit and a pressure without gauge/absolute basis.",
+      "variant_of": "inputs/PDS_P-101.xlsx",
+      "expected_detection": [
+        {
+          "mechanism": "ambiguous_unit",
+          "field": "rated_flow",
+          "detail": "Bare 'gpm' is ambiguous (US or imperial gallons) and is not converted (D9, DA-015)."
+        },
+        {
+          "mechanism": "ambiguous_pressure_basis",
+          "field": "discharge_pressure_rated",
+          "detail": "Bare 'bar' on a gauge field states no basis and is not converted (D9, DA-015)."
+        }
+      ]
+    },
+    {
+      "path": "variants/PDS_P-101_conflict_ProjectSpec.pdf",
+      "sha256": "96a8fb286976b4c775aa060b140db81e1822f3e897ce025fdebe685f571b7e42",
+      "bytes": 2613,
+      "format": "pdf_lines",
+      "role": "project_spec",
+      "purpose": "Project specification variant stating design pressure 18 bar g. Upload it with inputs/PDS_P-101.xlsx (16 bar g) to exercise conflict detection.",
+      "variant_of": "inputs/ProjectSpec_P-101.pdf",
+      "use_with": [
+        "inputs/PDS_P-101.xlsx"
+      ],
+      "expected_detection": [
+        {
+          "mechanism": "conflict_detection",
+          "field": "design_pressure",
+          "detail": "16 bar g (PDS_P-101.xlsx) vs 18 bar g (this file); intervals do not overlap (DA-008)."
+        }
+      ]
+    },
+    {
+      "path": "variants/PDS_P-101_missing.xlsx",
+      "sha256": "8cde2fb571fbd136940bdf13a395df55191540ed0c09b27a29a0e809b0ad0a61",
+      "bytes": 6569,
+      "format": "xlsx",
+      "role": "pds",
+      "purpose": "PDS variant with the seal plan row removed.",
+      "variant_of": "inputs/PDS_P-101.xlsx",
+      "expected_detection": [
+        {
+          "mechanism": "missing_required_detection",
+          "field": "seal_plan",
+          "detail": "Seal plan is required (DA-007) and has no source in this file."
+        }
+      ]
+    },
+    {
+      "path": "variants/PDS_P-101_scanned.pdf",
+      "sha256": "d7d12982050d890c3eb79ea1457ba633ca82e31aea11de4f35dd5a8422a2e4c2",
+      "bytes": 50492,
+      "format": "pdf_scanned",
+      "role": "pds",
+      "purpose": "Image-only PDF page (no text layer) simulating a scanned PDS.",
+      "variant_of": "inputs/PDS_P-101.pdf",
+      "expected_detection": [
+        {
+          "mechanism": "scanned_page",
+          "field": null,
+          "detail": "Page 1 has no text layer; flagged 'OCR not available in MVP'."
+        }
+      ]
+    },
+    {
+      "path": "variants/PDS_P-101_unit_swap.xlsx",
+      "sha256": "413ee7acb1558af84f2421fa6074b9da1df3160f4c96f6604cf9fbbb27729a67",
+      "bytes": 6611,
+      "format": "xlsx",
+      "role": "pds",
+      "purpose": "PDS variant with a kinematic viscosity unit on the dynamic viscosity field.",
+      "variant_of": "inputs/PDS_P-101.xlsx",
+      "expected_detection": [
+        {
+          "mechanism": "incompatible_unit",
+          "field": "viscosity_dynamic",
+          "detail": "cSt is kinematic viscosity; the field is dynamic viscosity, so no conversion."
+        }
+      ]
+    }
+  ]
+}

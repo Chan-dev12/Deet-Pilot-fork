@@ -1,0 +1,55 @@
+# Compliance lexicons (DA-016, DA-017). Demonstration assumptions, editable; open question OQ-21.
+# Matching is case-insensitive and word-bounded: a phrase matches only when it is not directly preceded or
+# followed by a letter ("approx" matches "approx. 120" and "~120", not "approximation" inside a word).
+version: 1
+approval_status: demo_assumption
+reference: DA-017
+
+# A qualified statement -> UNCLEAR ("qualified statement").
+hedges:
+  - "approx"
+  - "approx."
+  - "approximately"
+  - "about"
+  - "circa"
+  - "~"
+  - "or equivalent"
+  - "or equal"
+  - "or similar"
+  - "alternative"
+  - "alternatively"
+  - "to suit"
+  - "subject to"
+  - "optional"
+  - "if required"
+  - "tbc"
+  - "tba"
+  - "vendor standard"
+  - "manufacturer's standard"
+  - "as per manufacturer"
+  - "standard practice"
+
+# An explicit exclusion -> DEVIATING ("explicit exclusion").
+negations:
+  - "not included"
+  - "excluded"
+  - "not offered"
+  - "by others"
+  - "not supplied"
+
+# Blanket statements are never evidence for an item (DA-016).
+blanket_statements:
+  - "fully compliant"
+  - "fully complies"
+  - "full compliance"
+  - "complies with the specification"
+  - "complies with specification"
+  - "compliant with the specification"
+  - "compliant with specification"
+  - "no deviations"
+  - "no deviation"
+  - "without deviation"
+  - "as per specification"
+  - "as per enquiry"
+  - "as per datasheet"
+  - "as per data sheet"

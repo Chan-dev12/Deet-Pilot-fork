@@ -1,0 +1,1121 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC – generated demonstration data (DataSheet Pilot)",
+  "dataset": "datasheet-pilot-synthetic-v1",
+  "project": "DSP-DEMO",
+  "equipment_tag": "P-101",
+  "field_schema": "centrifugal_pump v1.0.0",
+  "description": "Expected P-101 MDS content before and after the engineer accepts the DRV-FLOW-001 proposal. Originals are verbatim; 'source' is the primary source; 'pdf_demo_source' is the same value in inputs/PDS_P-101.pdf; 'corroborating_sources' agree (DA-008).",
+  "demo_assumptions": {
+    "DA-001": "Rated flow rounded to 0 dp, ROUND_HALF_UP (DRV-FLOW-001).",
+    "DA-002": "Casing material ASTM A216 Gr. WCB, carried in MaterialSpec_P-101.pdf.",
+    "DA-011": "All synthetic P-101 process values not given in the deck."
+  },
+  "fields": {
+    "equipment_tag": {
+      "display_name": "Equipment tag",
+      "group": "general_information",
+      "value_type": "text",
+      "required": true,
+      "original_value": "P-101",
+      "original_unit": null,
+      "expected_original": "P-101",
+      "expected_text_value": "P-101",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C4",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C4",
+        "extraction_method": "excel_cell",
+        "quote": "Equipment tag | P-101",
+        "sheet": "Sheet1",
+        "cell": "C4",
+        "label_cell": "B4",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r2 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r2 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Equipment tag | P-101",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 1,
+        "col_index": 1
+      },
+      "corroborating_sources": [
+        {
+          "document": "ProjectSpec_P-101.pdf",
+          "location": "p.1 line 6",
+          "display_ref": "ProjectSpec_P-101.pdf p.1 line 6",
+          "extraction_method": "pdf_text_line",
+          "quote": "Equipment tag: P-101",
+          "page": 1,
+          "line_index": 5,
+          "agrees_with_source": true
+        },
+        {
+          "document": "MaterialSpec_P-101.pdf",
+          "location": "p.1 line 4",
+          "display_ref": "MaterialSpec_P-101.pdf p.1 line 4",
+          "extraction_method": "pdf_text_line",
+          "quote": "Equipment tag: P-101",
+          "page": 1,
+          "line_index": 3,
+          "agrees_with_source": true
+        }
+      ],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "service_description": {
+      "display_name": "Service",
+      "group": "general_information",
+      "value_type": "text",
+      "required": true,
+      "original_value": "Crude transfer",
+      "original_unit": null,
+      "expected_original": "Crude transfer",
+      "expected_text_value": "Crude transfer",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C7",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C7",
+        "extraction_method": "excel_cell",
+        "quote": "Service | Crude transfer",
+        "sheet": "Sheet1",
+        "cell": "C7",
+        "label_cell": "B7",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r3 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r3 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Service | Crude transfer",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 2,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "pump_type": {
+      "display_name": "Pump type",
+      "group": "general_information",
+      "value_type": "text",
+      "required": true,
+      "original_value": "Horizontal, overhung, single stage",
+      "original_unit": null,
+      "expected_original": "Horizontal, overhung, single stage",
+      "expected_text_value": "Horizontal, overhung, single stage",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C8",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C8",
+        "extraction_method": "excel_cell",
+        "quote": "Pump type | Horizontal, overhung, single stage",
+        "sheet": "Sheet1",
+        "cell": "C8",
+        "label_cell": "B8",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r4 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r4 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Pump type | Horizontal, overhung, single stage",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 3,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "applicable_standard": {
+      "display_name": "Applicable pump standard",
+      "group": "general_information",
+      "value_type": "text",
+      "required": true,
+      "original_value": "API 610 12th edition",
+      "original_unit": null,
+      "expected_original": "API 610 12th edition",
+      "expected_text_value": "API 610 12th edition",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C9",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C9",
+        "extraction_method": "excel_cell",
+        "quote": "Applicable standard | API 610 12th edition",
+        "sheet": "Sheet1",
+        "cell": "C9",
+        "label_cell": "B9",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r5 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r5 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Applicable standard | API 610 12th edition",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 4,
+        "col_index": 1
+      },
+      "corroborating_sources": [
+        {
+          "document": "ProjectSpec_P-101.pdf",
+          "location": "p.1 line 7",
+          "display_ref": "ProjectSpec_P-101.pdf p.1 line 7",
+          "extraction_method": "pdf_text_line",
+          "quote": "Applicable standard: API 610 12th edition",
+          "page": 1,
+          "line_index": 6,
+          "agrees_with_source": true
+        }
+      ],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "hazardous_area_classification": {
+      "display_name": "Hazardous area classification",
+      "group": "general_information",
+      "value_type": "text",
+      "required": false,
+      "original_value": "Zone 2, gas group IIA, T3",
+      "original_unit": null,
+      "expected_original": "Zone 2, gas group IIA, T3",
+      "expected_text_value": "Zone 2, gas group IIA, T3",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C10",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C10",
+        "extraction_method": "excel_cell",
+        "quote": "Hazardous area classification | Zone 2, gas group IIA, T3",
+        "sheet": "Sheet1",
+        "cell": "C10",
+        "label_cell": "B10",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r6 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r6 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Hazardous area classification | Zone 2, gas group IIA, T3",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 5,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "pumped_liquid": {
+      "display_name": "Pumped liquid",
+      "group": "operating_conditions",
+      "value_type": "text",
+      "required": true,
+      "original_value": "Crude oil",
+      "original_unit": null,
+      "expected_original": "Crude oil",
+      "expected_text_value": "Crude oil",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C17",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C17",
+        "extraction_method": "excel_cell",
+        "quote": "Pumped liquid | Crude oil",
+        "sheet": "Sheet1",
+        "cell": "C17",
+        "label_cell": "B17",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r11 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r11 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Pumped liquid | Crude oil",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 10,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "operating_temperature": {
+      "display_name": "Operating temperature (normal)",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "40",
+      "original_unit": "°C",
+      "expected_original": "40 °C",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C18",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C18",
+        "extraction_method": "excel_cell",
+        "quote": "Operating temperature | 40 | °C",
+        "sheet": "Sheet1",
+        "cell": "C18",
+        "label_cell": "B18",
+        "unit_cell": "D18"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r12 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r12 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Operating temperature | 40 | °C",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 11,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "operating_temperature_max": {
+      "display_name": "Operating temperature (max)",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": false,
+      "original_value": "60",
+      "original_unit": "°C",
+      "expected_original": "60 °C",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C19",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C19",
+        "extraction_method": "excel_cell",
+        "quote": "Operating temperature (max) | 60 | °C",
+        "sheet": "Sheet1",
+        "cell": "C19",
+        "label_cell": "B19",
+        "unit_cell": "D19"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r13 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r13 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Operating temperature (max) | 60 | °C",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 12,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "specific_gravity": {
+      "display_name": "Specific gravity at operating temperature",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "0.85",
+      "original_unit": null,
+      "expected_original": "0.85",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C20",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C20",
+        "extraction_method": "excel_cell",
+        "quote": "Specific gravity | 0.85",
+        "sheet": "Sheet1",
+        "cell": "C20",
+        "label_cell": "B20",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r14 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r14 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Specific gravity | 0.85",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 13,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "viscosity_dynamic": {
+      "display_name": "Viscosity (dynamic)",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": false,
+      "original_value": "5",
+      "original_unit": "cP",
+      "expected_original": "5 cP",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C21",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C21",
+        "extraction_method": "excel_cell",
+        "quote": "Viscosity | 5 | cP",
+        "sheet": "Sheet1",
+        "cell": "C21",
+        "label_cell": "B21",
+        "unit_cell": "D21"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r15 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r15 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Viscosity | 5 | cP",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 14,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "vapour_pressure": {
+      "display_name": "Vapour pressure at operating temperature",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "0.35",
+      "original_unit": "bar a",
+      "expected_original": "0.35 bar a",
+      "pressure_basis": "absolute",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C22",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C22",
+        "extraction_method": "excel_cell",
+        "quote": "Vapour pressure | 0.35 | bar a",
+        "sheet": "Sheet1",
+        "cell": "C22",
+        "label_cell": "B22",
+        "unit_cell": "D22"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r16 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r16 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Vapour pressure | 0.35 | bar a",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 15,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "suction_pressure_rated": {
+      "display_name": "Suction pressure (rated)",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "1.5",
+      "original_unit": "bar g",
+      "expected_original": "1.5 bar g",
+      "pressure_basis": "gauge",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C23",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C23",
+        "extraction_method": "excel_cell",
+        "quote": "Suction pressure | 1.5 | bar g",
+        "sheet": "Sheet1",
+        "cell": "C23",
+        "label_cell": "B23",
+        "unit_cell": "D23"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r17 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r17 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Suction pressure | 1.5 | bar g",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 16,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "discharge_pressure_rated": {
+      "display_name": "Discharge pressure (rated)",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "9.5",
+      "original_unit": "bar g",
+      "expected_original": "9.5 bar g",
+      "pressure_basis": "gauge",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C24",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C24",
+        "extraction_method": "excel_cell",
+        "quote": "Discharge pressure | 9.5 | bar g",
+        "sheet": "Sheet1",
+        "cell": "C24",
+        "label_cell": "B24",
+        "unit_cell": "D24"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r18 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r18 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Discharge pressure | 9.5 | bar g",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 17,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "npsh_available": {
+      "display_name": "NPSH available",
+      "group": "operating_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "6.5",
+      "original_unit": "m",
+      "expected_original": "6.5 m",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C15",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C15",
+        "extraction_method": "excel_cell",
+        "quote": "NPSH available | 6.5 | m",
+        "sheet": "Sheet1",
+        "cell": "C15",
+        "label_cell": "B15",
+        "unit_cell": "D15"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r10 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r10 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "NPSH available | 6.5 | m",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 9,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "rated_flow": {
+      "display_name": "Rated flow",
+      "group": "hydraulic_performance",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "528",
+      "original_unit": "USgpm",
+      "expected_original": "528 USgpm",
+      "normalised_value": "119.921845317",
+      "normalised_unit": "m³/h",
+      "normalised": "119.921845317 m³/h",
+      "proposed_mds_display": "120 m³/h",
+      "derivation": {
+        "rule_id": "DRV-FLOW-001",
+        "assumption": "DA-001",
+        "explanation": "528 USgpm × 0.22712470704 = 119.921845317 m³/h; rounded to 0 dp (ROUND_HALF_UP) = 120 m³/h",
+        "engineer_action": "accept the proposal"
+      },
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C14",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C14",
+        "extraction_method": "excel_cell",
+        "quote": "Rated flow | 528 | USgpm",
+        "sheet": "Sheet1",
+        "cell": "C14",
+        "label_cell": "B14",
+        "unit_cell": "D14"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r9 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r9 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Rated flow | 528 | USgpm",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 8,
+        "col_index": 1
+      },
+      "corroborating_sources": [
+        {
+          "document": "ProjectSpec_P-101.pdf",
+          "location": "p.1 line 9",
+          "display_ref": "ProjectSpec_P-101.pdf p.1 line 9",
+          "extraction_method": "pdf_text_line",
+          "quote": "Rated flow: 120 m³/h",
+          "page": 1,
+          "line_index": 8,
+          "agrees_with_source": true
+        }
+      ],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "normal_flow": {
+      "display_name": "Normal flow",
+      "group": "hydraulic_performance",
+      "value_type": "quantity",
+      "required": false,
+      "original_value": "100",
+      "original_unit": "m³/h",
+      "expected_original": "100 m³/h",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C12",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C12",
+        "extraction_method": "excel_cell",
+        "quote": "Normal flow | 100 | m³/h",
+        "sheet": "Sheet1",
+        "cell": "C12",
+        "label_cell": "B12",
+        "unit_cell": "D12"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r7 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r7 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Normal flow | 100 | m³/h",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 6,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "differential_head_rated": {
+      "display_name": "Differential head (rated)",
+      "group": "hydraulic_performance",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "85",
+      "original_unit": "m",
+      "expected_original": "85 m",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C13",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C13",
+        "extraction_method": "excel_cell",
+        "quote": "Differential head | 85 | m",
+        "sheet": "Sheet1",
+        "cell": "C13",
+        "label_cell": "B13",
+        "unit_cell": "D13"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r8 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r8 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Differential head | 85 | m",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 7,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "design_pressure": {
+      "display_name": "Design pressure (casing)",
+      "group": "design_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "16",
+      "original_unit": "bar g",
+      "expected_original": "16 bar g",
+      "pressure_basis": "gauge",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C26",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C26",
+        "extraction_method": "excel_cell",
+        "quote": "Design pressure | 16 | bar g",
+        "sheet": "Sheet1",
+        "cell": "C26",
+        "label_cell": "B26",
+        "unit_cell": "D26"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r19 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r19 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Design pressure | 16 | bar g",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 18,
+        "col_index": 1
+      },
+      "corroborating_sources": [
+        {
+          "document": "ProjectSpec_P-101.pdf",
+          "location": "p.1 line 12",
+          "display_ref": "ProjectSpec_P-101.pdf p.1 line 12",
+          "extraction_method": "pdf_text_line",
+          "quote": "Design pressure: 16 bar g",
+          "page": 1,
+          "line_index": 11,
+          "agrees_with_source": true
+        }
+      ],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "design_temperature": {
+      "display_name": "Design temperature",
+      "group": "design_conditions",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "80",
+      "original_unit": "°C",
+      "expected_original": "80 °C",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C27",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C27",
+        "extraction_method": "excel_cell",
+        "quote": "Design temperature | 80 | °C",
+        "sheet": "Sheet1",
+        "cell": "C27",
+        "label_cell": "B27",
+        "unit_cell": "D27"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r20 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r20 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Design temperature | 80 | °C",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 19,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "casing_material": {
+      "display_name": "Casing material and grade",
+      "group": "materials_of_construction",
+      "value_type": "text",
+      "required": true,
+      "original_value": "ASTM A216 Gr. WCB",
+      "original_unit": null,
+      "expected_original": "ASTM A216 Gr. WCB",
+      "expected_text_value": "ASTM A216 Gr. WCB",
+      "source": {
+        "document": "MaterialSpec_P-101.pdf",
+        "location": "p.1 line 5",
+        "display_ref": "MaterialSpec_P-101.pdf p.1 line 5",
+        "extraction_method": "pdf_text_line",
+        "quote": "Casing material: ASTM A216 Gr. WCB",
+        "page": 1,
+        "line_index": 4
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-002",
+        "DA-011"
+      ]
+    },
+    "impeller_material": {
+      "display_name": "Impeller material",
+      "group": "materials_of_construction",
+      "value_type": "text",
+      "required": true,
+      "original_value": "ASTM A487 Gr. CA6NM",
+      "original_unit": null,
+      "expected_original": "ASTM A487 Gr. CA6NM",
+      "expected_text_value": "ASTM A487 Gr. CA6NM",
+      "source": {
+        "document": "MaterialSpec_P-101.pdf",
+        "location": "p.1 line 6",
+        "display_ref": "MaterialSpec_P-101.pdf p.1 line 6",
+        "extraction_method": "pdf_text_line",
+        "quote": "Impeller material: ASTM A487 Gr. CA6NM",
+        "page": 1,
+        "line_index": 5
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "shaft_material": {
+      "display_name": "Shaft material",
+      "group": "materials_of_construction",
+      "value_type": "text",
+      "required": true,
+      "original_value": "AISI 4140",
+      "original_unit": null,
+      "expected_original": "AISI 4140",
+      "expected_text_value": "AISI 4140",
+      "source": {
+        "document": "MaterialSpec_P-101.pdf",
+        "location": "p.1 line 7",
+        "display_ref": "MaterialSpec_P-101.pdf p.1 line 7",
+        "extraction_method": "pdf_text_line",
+        "quote": "Shaft material: AISI 4140",
+        "page": 1,
+        "line_index": 6
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "seal_type": {
+      "display_name": "Shaft seal type",
+      "group": "shaft_sealing",
+      "value_type": "text",
+      "required": true,
+      "original_value": "Mechanical seal, dual pressurised",
+      "original_unit": null,
+      "expected_original": "Mechanical seal, dual pressurised",
+      "expected_text_value": "Mechanical seal, dual pressurised",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C29",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C29",
+        "extraction_method": "excel_cell",
+        "quote": "Seal type | Mechanical seal, dual pressurised",
+        "sheet": "Sheet1",
+        "cell": "C29",
+        "label_cell": "B29",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r21 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r21 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Seal type | Mechanical seal, dual pressurised",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 20,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "seal_plan": {
+      "display_name": "API 682 seal plan",
+      "group": "shaft_sealing",
+      "value_type": "designation",
+      "required": true,
+      "original_value": "API 682 Plan 53B",
+      "original_unit": null,
+      "expected_original": "API 682 Plan 53B",
+      "expected_text_value": "Plan 53B",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C30",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C30",
+        "extraction_method": "excel_cell",
+        "quote": "Seal plan | API 682 Plan 53B",
+        "sheet": "Sheet1",
+        "cell": "C30",
+        "label_cell": "B30",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r22 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r22 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Seal plan | API 682 Plan 53B",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 21,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "driver_type": {
+      "display_name": "Driver type",
+      "group": "driver_and_motor",
+      "value_type": "text",
+      "required": true,
+      "original_value": "Electric motor",
+      "original_unit": null,
+      "expected_original": "Electric motor",
+      "expected_text_value": "Electric motor",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C32",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C32",
+        "extraction_method": "excel_cell",
+        "quote": "Driver type | Electric motor",
+        "sheet": "Sheet1",
+        "cell": "C32",
+        "label_cell": "B32",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r23 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r23 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Driver type | Electric motor",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 22,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "motor_rated_power": {
+      "display_name": "Motor rated power",
+      "group": "driver_and_motor",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "30",
+      "original_unit": "kW",
+      "expected_original": "30 kW",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C33",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C33",
+        "extraction_method": "excel_cell",
+        "quote": "Motor rated power | 30 | kW",
+        "sheet": "Sheet1",
+        "cell": "C33",
+        "label_cell": "B33",
+        "unit_cell": "D33"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r24 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r24 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Motor rated power | 30 | kW",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 23,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "motor_voltage": {
+      "display_name": "Motor voltage",
+      "group": "driver_and_motor",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "415",
+      "original_unit": "V",
+      "expected_original": "415 V",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C34",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C34",
+        "extraction_method": "excel_cell",
+        "quote": "Voltage | 415 | V",
+        "sheet": "Sheet1",
+        "cell": "C34",
+        "label_cell": "B34",
+        "unit_cell": "D34"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r25 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r25 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Voltage | 415 | V",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 24,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "motor_frequency": {
+      "display_name": "Supply frequency",
+      "group": "driver_and_motor",
+      "value_type": "quantity",
+      "required": true,
+      "original_value": "50",
+      "original_unit": "Hz",
+      "expected_original": "50 Hz",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C35",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C35",
+        "extraction_method": "excel_cell",
+        "quote": "Frequency | 50 | Hz",
+        "sheet": "Sheet1",
+        "cell": "C35",
+        "label_cell": "B35",
+        "unit_cell": "D35"
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r26 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r26 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Frequency | 50 | Hz",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 25,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "motor_enclosure_ip": {
+      "display_name": "Motor enclosure protection (IP code)",
+      "group": "driver_and_motor",
+      "value_type": "designation",
+      "required": true,
+      "original_value": "IP55",
+      "original_unit": null,
+      "expected_original": "IP55",
+      "expected_text_value": "IP55",
+      "source": {
+        "document": "PDS_P-101.xlsx",
+        "location": "Sheet1!C36",
+        "display_ref": "PDS_P-101.xlsx Sheet1!C36",
+        "extraction_method": "excel_cell",
+        "quote": "Motor enclosure | IP55",
+        "sheet": "Sheet1",
+        "cell": "C36",
+        "label_cell": "B36",
+        "unit_cell": null
+      },
+      "pdf_demo_source": {
+        "document": "PDS_P-101.pdf",
+        "location": "p.1 table 1 r27 c2",
+        "display_ref": "PDS_P-101.pdf p.1 table 1 r27 c2",
+        "extraction_method": "pdf_table_cell",
+        "quote": "Motor enclosure | IP55",
+        "page": 1,
+        "table_index": 0,
+        "row_index": 26,
+        "col_index": 1
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "hydrotest_requirement": {
+      "display_name": "Hydrostatic test requirement",
+      "group": "testing_and_inspection",
+      "value_type": "expression",
+      "required": true,
+      "original_value": "1.5 × MAWP",
+      "original_unit": null,
+      "expected_original": "1.5 × MAWP",
+      "expected_text_value": "1.5 × MAWP",
+      "expression_multiplier": "1.5",
+      "source": {
+        "document": "ProjectSpec_P-101.pdf",
+        "location": "p.1 line 14",
+        "display_ref": "ProjectSpec_P-101.pdf p.1 line 14",
+        "extraction_method": "pdf_text_line",
+        "quote": "Hydrostatic test: 1.5 × MAWP",
+        "page": 1,
+        "line_index": 13
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    },
+    "performance_test": {
+      "display_name": "Performance test",
+      "group": "testing_and_inspection",
+      "value_type": "text",
+      "required": false,
+      "original_value": "witnessed",
+      "original_unit": null,
+      "expected_original": "witnessed",
+      "expected_text_value": "witnessed",
+      "source": {
+        "document": "ProjectSpec_P-101.pdf",
+        "location": "p.1 line 10",
+        "display_ref": "ProjectSpec_P-101.pdf p.1 line 10",
+        "extraction_method": "pdf_text_line",
+        "quote": "Performance test: witnessed",
+        "page": 1,
+        "line_index": 9
+      },
+      "corroborating_sources": [],
+      "demo_assumptions": [
+        "DA-011"
+      ]
+    }
+  }
+}
