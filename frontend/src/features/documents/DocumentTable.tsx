@@ -101,7 +101,7 @@ export function DocumentTable({
                     <span className="text-muted">–</span>
                   )}
                 </TD>
-                <TD className="max-w-xs">
+                <TD className="max-w-sm min-w-56 text-xs">
                   <Warnings doc={doc} />
                 </TD>
                 <TD className="text-xs whitespace-nowrap text-slate-600">

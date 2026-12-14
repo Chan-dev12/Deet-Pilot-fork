@@ -65,6 +65,11 @@ templates:
     classification: unclear
     reason: mawp_missing
     text: "Please state the casing MAWP in bar g so that the {required} hydrotest requirement can be verified."
+  - id: CLR-HYDRO-005
+    item_key: hydrotest
+    classification: unclear
+    reason: factor_ratio_conflict
+    text: "The offered hydrotest factor and test pressure disagree ({offered}). Please confirm the hydrotest pressure and the casing MAWP in bar g."
   - id: CLR-HYDRO-003
     item_key: hydrotest
     classification: unclear
@@ -98,6 +103,11 @@ templates:
     item_key: "*"
     classification: deviating
     text: "Please confirm {required} can be supplied for the {title_lower}, or justify {offered}."
+  - id: CLR-GEN-005
+    item_key: "*"
+    classification: unclear
+    reason: multiple_values
+    text: "The offer states different values for the {title_lower} ({offered}). Please confirm which one applies; the requirement is {required}."
   - id: CLR-GEN-003
     item_key: "*"
     classification: unclear

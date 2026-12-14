@@ -118,27 +118,32 @@ def cmd_init_db(_: argparse.Namespace) -> None:
     print(f"Database ready ({get_settings().database_url.split('://')[0]}); {n} rules catalogued.")
 
 
-def cmd_create_user(args: argparse.Namespace) -> None:
-    from app import audit
-    from app.db import get_sessionmaker
-    from app.models import User
-    from app.security import hash_password
-
-    password = args.password or os.environ.get("DSP_NEW_PASSWORD")
+def _read_password(given: str | None) -> str:
+    password = given or os.environ.get("DSP_NEW_PASSWORD")
     if not password:
         password = getpass.getpass("Password: ")
         if password != getpass.getpass("Repeat password: "):
             sys.exit("Passwords do not match.")
     if len(password) < 8:
         sys.exit("Password must have at least 8 characters.")
+    return password
+
+
+def _create_user(username: str, role: str, password: str, display_name: str | None = None) -> bool:
+    """Create a local user; False (nothing changed) if the username exists."""
+    from app import audit
+    from app.db import get_sessionmaker
+    from app.models import User
+    from app.security import hash_password
+
     with get_sessionmaker()() as db:
-        if db.scalar(select(User).where(User.username == args.username)):
-            sys.exit(f"User {args.username} already exists.")
+        if db.scalar(select(User).where(User.username == username)):
+            return False
         user = User(
-            username=args.username,
-            display_name=args.display_name or args.username,
+            username=username,
+            display_name=display_name or username,
             password_hash=hash_password(password),
-            role=args.role,
+            role=role,
         )
         db.add(user)
         db.flush()
@@ -151,7 +156,32 @@ def cmd_create_user(args: argparse.Namespace) -> None:
             after={"username": user.username, "role": user.role},
         )
         db.commit()
+    return True
+
+
+def cmd_create_user(args: argparse.Namespace) -> None:
+    password = _read_password(args.password)
+    if not _create_user(args.username, args.role, password, args.display_name):
+        sys.exit(f"User {args.username} already exists.")
     print(f"Created {args.role} '{args.username}'.")
+
+
+DEMO_USERS = (("eng1", "engineer"), ("appr1", "approver"))
+
+
+def cmd_setup_demo(args: argparse.Namespace) -> None:
+    """Everything the 10-minute demo needs, in one step: database, the two demo users (engineer
+    and a different approver, P6) and the empty DSP-DEMO project. Safe to re-run: existing users
+    keep their password. No documents or results are created; the demo runs through the UI (P11)."""
+    password = _read_password(args.password)
+    cmd_init_db(args)
+    for username, role in DEMO_USERS:
+        if _create_user(username, role, password):
+            print(f"Created {role} '{username}'.")
+        else:
+            print(f"User '{username}' already exists (password unchanged).")
+    cmd_create_demo_project(args)
+    print("Setup complete. Start the app and sign in as eng1 (engineer) or appr1 (approver).")
 
 
 def cmd_gen_demo_data(args: argparse.Namespace) -> None:
@@ -209,6 +239,13 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser(
         "create-demo-project", help="empty DSP-DEMO project with tag P-101"
     ).set_defaults(fn=cmd_create_demo_project)
+    sd = sub.add_parser(
+        "setup-demo", help="init-db + users eng1/appr1 + empty demo project (re-runnable)"
+    )
+    sd.add_argument(
+        "--password", help="for both demo users; omit to be prompted (or DSP_NEW_PASSWORD)"
+    )
+    sd.set_defaults(fn=cmd_setup_demo)
     args = parser.parse_args(argv)
     args.fn(args)
 

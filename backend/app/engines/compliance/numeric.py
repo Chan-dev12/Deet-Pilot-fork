@@ -9,9 +9,11 @@ from app.engines.compliance.context import (
     CheckContext,
     MethodResult,
     as_written,
+    disagreeing,
     missing,
     requirement_missing,
     row_value_text,
+    several_values,
 )
 from app.engines.formatting import display_unit, format_display, percent, plain
 from app.engines.types import ExtractedCandidate, FieldValue, NormalisedQuantity
@@ -74,6 +76,20 @@ def _precheck(
                 rule_text=rule_text,
                 evidence=[ctx.row_evidence(r) for r in offer.rows],
                 texts=[r.text for r in offer.rows],
+            ),
+            None,
+            None,
+        )
+    if disagreeing(offer.candidates):
+        return (
+            several_values(
+                ctx,
+                field,
+                required,
+                rule_text,
+                [as_written(c) for c in offer.candidates],
+                [ctx.candidate_evidence(c) for c in offer.candidates],
+                [c.quote for c in offer.candidates],
             ),
             None,
             None,
@@ -174,7 +190,7 @@ def numeric_equal(check: CheckDef, ctx: CheckContext) -> MethodResult:
     assert offered is not None and required is not None
     required_shown = ctx.required_display(check.field_key)
     equal = offered == required
-    return MethodResult(
+    result = MethodResult(
         classification="compliant" if equal else "deviating",
         reason="equal" if equal else "not_equal",
         required_display=required_shown,
@@ -191,3 +207,19 @@ def numeric_equal(check: CheckDef, ctx: CheckContext) -> MethodResult:
         value_found=True,
         details={"offered_normalised": plain(offered), "required_normalised": plain(required)},
     )
+    if equal:
+        return result
+    # D27 stated-precision guard (review R4): "40 HP" is 29.83 kW, and 30 kW lies within the
+    # precision the vendor stated, so the difference cannot be confirmed.
+    half_width = _precision_half_width(cand.normalisation)
+    if half_width is not None and abs(offered - required) <= half_width:
+        unit = display_unit(cand.normalisation.normalised_unit, cand.normalisation.pressure_basis)
+        converted = format_display(offered, unit, 2)
+        result.classification = "unclear"
+        result.reason = "conversion_precision"
+        result.explanation = (
+            f"{offered_label} {as_written(cand)} ({converted}) is within conversion precision of "
+            f"{required_label} {required_shown}; the difference cannot be confirmed"
+        )
+        result.rule_text = f"{rule} (within conversion precision)"
+    return result

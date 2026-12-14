@@ -70,17 +70,14 @@ that only an engineer can resolve, with a reason.
 
 ## 5. Running it
 
-See [development/setup-and-running.md](development/setup-and-running.md). In short:
+From the repository root (Git Bash on Windows, or Linux/macOS; needs Python 3.12 and Node ≥ 22):
 
 ```bash
-cd backend && py -3.12 -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m app.cli init-db
-.venv/Scripts/python -m app.cli create-user --username eng1 --role engineer
-.venv/Scripts/python -m app.cli create-user --username appr1 --role approver
-.venv/Scripts/python -m app.cli create-demo-project
-.venv/Scripts/python -m uvicorn app.main:app --port 8000
-cd ../frontend && npm install && npm run dev      # open http://localhost:5173
+scripts/demo.sh      # then open http://localhost:8000 and sign in as eng1
 ```
+
+On the first run it asks for the password of the two demo users. Details and manual steps:
+[development/setup-and-running.md](development/setup-and-running.md).
 
 ## 6. Path to a product
 

@@ -10,9 +10,11 @@ from app.engines.compliance.context import (
     CheckContext,
     MethodResult,
     as_written,
+    disagreeing,
     missing,
     requirement_missing,
     row_value_text,
+    several_values,
 )
 from app.engines.formatting import plain, round_half_up
 from app.engines.schema import ExpressionDef
@@ -129,33 +131,83 @@ def expression_ratio(check: CheckDef, ctx: CheckContext) -> MethodResult:
     required = ctx.required_display(check.field_key)
     rule = f"Rule: test pressure ≥ {required}"
 
-    # (i) a stated factor ("1.5 × MAWP")
     stated = ctx.candidates_for(check.field_key)
+    factors: list[tuple[ExtractedCandidate, Decimal]] = []
     for cand in stated:
         texts = [cand.original_value, cand.text_value, cand.quote]
         multiplier = cand.expression_multiplier or parse_multiplier(texts, field.expression)
         if multiplier is not None:
-            offered = field.expression.format.format(plain(multiplier))
-            return _factor_result(
-                multiplier,
-                required_multiplier,
-                offered,
-                required,
-                ctx.candidate_evidence(cand),
-                cand.quote,
-                rule,
-            )
-
-    # (ii)/(iii) test pressure, with or without the reference pressure (MAWP)
+            factors.append((cand, multiplier))
     pressure_field = check.params.get("pressure_field")
     reference_field = check.params.get("reference_field") or field.expression.reference_field
     pressures = ctx.candidates_for(pressure_field) if pressure_field else []
-    if pressures:
-        references = ctx.candidates_for(reference_field)
-        reference = references[0] if references else None
-        return _ratio_result(
-            check, ctx, pressures[0], reference, required_multiplier, required, rule
+    references = ctx.candidates_for(reference_field) if pressures else []
+
+    # Review R3: several different factors, test pressures or reference pressures -> UNCLEAR.
+    if len({m for _, m in factors}) > 1:
+        return several_values(
+            ctx,
+            field,
+            required,
+            rule,
+            [field.expression.format.format(plain(m)) for _, m in factors],
+            [ctx.candidate_evidence(c) for c, _ in factors],
+            [c.quote for c, _ in factors],
         )
+    for group, group_key in ((pressures, pressure_field), (references, reference_field)):
+        if group and disagreeing(group):
+            return several_values(
+                ctx,
+                ctx.field(group_key),
+                required,
+                rule,
+                [as_written(c) for c in group],
+                [ctx.candidate_evidence(c) for c in group],
+                [c.quote for c in group],
+            )
+
+    # (ii)/(iii) test pressure, with or without the reference pressure (MAWP)
+    ratio = (
+        _ratio_result(
+            check, ctx, pressures[0], references[0] if references else None,
+            required_multiplier, required, rule,
+        )
+        if pressures
+        else None
+    )
+
+    # (i) a stated factor ("1.5 × MAWP")
+    if factors:
+        cand, multiplier = factors[0]
+        offered = field.expression.format.format(plain(multiplier))
+        result = _factor_result(
+            multiplier,
+            required_multiplier,
+            offered,
+            required,
+            ctx.candidate_evidence(cand),
+            cand.quote,
+            rule,
+        )
+        if ratio is None or ratio.classification not in ("compliant", "deviating"):
+            return result
+        # Review R2: a stated factor and a computed pressure ratio are both available. The
+        # stated factor must not win over a contradicting ratio; disagreement is UNCLEAR.
+        result.evidence = result.evidence + ratio.evidence
+        result.texts = result.texts + ratio.texts
+        result.details["ratio"] = ratio.details["ratio"]
+        if ratio.classification == result.classification:
+            return result
+        result.classification = "unclear"
+        result.reason = "factor_ratio_conflict"
+        result.offered_display = f"{offered}; {ratio.offered_display}"
+        result.explanation = (
+            f"The offer states {offered}, but {ratio.explanation[0].lower()}"
+            f"{ratio.explanation[1:]}; the two statements disagree"
+        )
+        return result
+    if ratio is not None:
+        return ratio
 
     # (iv) hydrotest text without a number, from a candidate or a predicate row
     if stated:

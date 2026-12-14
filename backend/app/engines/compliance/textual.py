@@ -11,9 +11,10 @@ from app.engines.compliance.context import (
     Source,
     missing,
     requirement_missing,
+    several_values,
     sources_for,
 )
-from app.engines.compliance.lexicon import contains
+from app.engines.compliance.lexicon import clean, contains, phrase_regex
 from app.engines.schema import DesignationDef
 from app.engines.types import FieldValue
 
@@ -83,14 +84,24 @@ def designation_match(check: CheckDef, ctx: CheckContext) -> MethodResult:
     sources = sources_for(check, ctx)
     if not sources:
         return missing(required, rule)
+    coded: list[tuple[Source, list[str]]] = []
     for source in sources:
-        offered_codes: list[str] = []
         for text in source.value_texts:
-            offered_codes = parse_codes(text, designation, continuation)
-            if offered_codes:
+            codes = parse_codes(text, designation, continuation)
+            if codes:
+                coded.append((source, codes))
                 break
-        if not offered_codes:
-            continue
+    if len({frozenset(codes) for _, codes in coded}) > 1:
+        return several_values(
+            ctx,
+            field,
+            required,
+            rule,
+            [designation.format.format("/".join(codes)) for _, codes in coded],
+            [s.evidence for s, _ in coded],
+            [s.quote for s, _ in coded],
+        )
+    for source, offered_codes in coded:
         offered = designation.format.format("/".join(offered_codes))
         same = set(offered_codes) == set(required_codes)
         explanation = (
@@ -136,6 +147,25 @@ def resolve_grades(text: str, materials: MaterialsConfig) -> tuple[list[str], li
     return grades, vague
 
 
+def unlisted_grades(text: str, materials: MaterialsConfig) -> list[str]:
+    """Grade-like text that is not a listed alias (review R1): every alias occurrence is masked,
+    then the configured ``unlisted_grade_patterns`` are searched in what is left."""
+    masked = list(clean(text))
+    for grade in materials.grades:
+        for alias in grade.aliases:
+            for match in phrase_regex(alias, alnum_boundary=True).finditer("".join(masked)):
+                masked[match.start() : match.end()] = "#" * (match.end() - match.start())
+    found: list[str] = []
+    for pattern in materials.unlisted_grade_patterns:
+        for match in re.finditer(pattern, "".join(masked)):
+            token = " ".join(match.group(0).split())
+            if token not in found:
+                found.append(token)
+            # Mask it so a later (shorter) pattern does not report the same grade again.
+            masked[match.start() : match.end()] = "#" * (match.end() - match.start())
+    return found
+
+
 def _norm(text: str) -> str:
     return " ".join(text.casefold().split())
 
@@ -157,6 +187,23 @@ def material_match(check: CheckDef, ctx: CheckContext) -> MethodResult:
     sources = sources_for(check, ctx)
     if not sources:
         return missing(required, rule)
+    graded: list[tuple[Source, list[str]]] = []
+    for source in sources:
+        for text in source.value_texts:
+            grades, _ = resolve_grades(text, materials)
+            if grades:
+                graded.append((source, grades))
+                break
+    if len({frozenset(grades) for _, grades in graded}) > 1:
+        return several_values(
+            ctx,
+            field,
+            required,
+            rule,
+            [s.offered_text for s, _ in graded],
+            [s.evidence for s, _ in graded],
+            [s.quote for s, _ in graded],
+        )
     vague_seen: list[str] = []
     for source in sources:
         for text in source.value_texts:
@@ -190,6 +237,15 @@ def material_match(check: CheckDef, ctx: CheckContext) -> MethodResult:
                 details={"offered_grade": "; ".join(grades)},
             )
             if len(grades) > 1:
+                return result
+            unlisted = unlisted_grades(text, materials)
+            if unlisted:
+                result.reason = "unlisted_grade"
+                result.explanation = (
+                    f"The offer also names {', '.join(unlisted)}, which is not in the configured "
+                    "grade list; manual comparison required"
+                )
+                result.details["unlisted_grade"] = "; ".join(unlisted)
                 return result
             if len(required_grades) == 1:
                 same = grades[0] == required_grades[0]

@@ -57,8 +57,9 @@ export function ValidationPanel({
             </tr>
           </THead>
           <TBody>
-            {rows.map((r) => (
-              <TR key={r.rule_id}>
+            {rows.map((r, i) => (
+              // One rule can apply to several fields (e.g. VAL-POS-001), so rule_id alone is not unique.
+              <TR key={`${r.rule_id}:${r.field_keys.join(",")}:${i}`}>
                 <TD className="font-mono text-xs whitespace-nowrap">
                   {r.rule_id}
                   {r.reference && <span className="block text-xxs text-muted">{r.reference}</span>}

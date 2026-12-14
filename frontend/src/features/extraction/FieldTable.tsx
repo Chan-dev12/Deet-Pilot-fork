@@ -40,7 +40,15 @@ function Confidence({ f }: { f: ExtractedField }) {
 }
 
 /** One group of extracted fields; values are shown exactly as the API sends them (strings). */
-export function FieldTable({ fields }: { fields: ExtractedField[] }) {
+/** `resolvedConflictKeys`: fields whose conflict an engineer has resolved. The sources still disagree (P4), so
+ * the row keeps a badge, but it no longer reads as an open problem. */
+export function FieldTable({
+  fields,
+  resolvedConflictKeys = new Set(),
+}: {
+  fields: ExtractedField[];
+  resolvedConflictKeys?: ReadonlySet<string>;
+}) {
   return (
     <Table>
       <THead>
@@ -76,12 +84,18 @@ export function FieldTable({ fields }: { fields: ExtractedField[] }) {
             </TD>
             <TD>
               <div className="flex flex-wrap gap-1">
-                {f.conflict && (
-                  <Badge tone="warn">
-                    <GitCompareArrows aria-hidden className="size-3.5" />
-                    Conflict
-                  </Badge>
-                )}
+                {f.conflict &&
+                  (resolvedConflictKeys.has(f.field_key) ? (
+                    <Badge tone="neutral">
+                      <GitCompareArrows aria-hidden className="size-3.5" />
+                      Conflict resolved
+                    </Badge>
+                  ) : (
+                    <Badge tone="warn">
+                      <GitCompareArrows aria-hidden className="size-3.5" />
+                      Conflict
+                    </Badge>
+                  ))}
                 {f.flags.map((flag) => (
                   <Badge key={flag} tone={flag === LOW_CONFIDENCE ? "warn" : "neutral"}>
                     {flag === LOW_CONFIDENCE && <AlertTriangle aria-hidden className="size-3.5" />}

@@ -10,6 +10,9 @@ import pytest
 # Never talk to a real LLM or the network in tests (AGENTS.md §10).
 os.environ.setdefault("DSP_LLM_MODEL", "")
 os.environ["DSP_JOBS_INLINE"] = "true"
+# API tests must not depend on whether `npm run build` was run (tests/integration/test_spa.py
+# switches it on with its own build folder).
+os.environ["DSP_SERVE_FRONTEND"] = "false"
 
 REPO = Path(__file__).resolve().parents[2]
 DATASETS = REPO / "datasets" / "synthetic" / "v1"

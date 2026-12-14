@@ -107,9 +107,11 @@ backend/
                    clarification templates, TBE defaults (YAML, validated on load)
   alembic/         migrations
   devtools/        synthetic demo-data generator (not shipped)
-  tests/           pytest suites (unit, integration, e2e); fake/replay LLM providers live here only
+  tests/           pytest suites (unit, integration, e2e, ui = opt-in browser test); fake/replay LLM
+                   providers live here only
 frontend/          Vite + React 19 + TypeScript + Tailwind v4 SPA (src/app, src/api, src/components, src/features)
 datasets/synthetic/v1/   GENERATED demo documents + gold JSON (regenerate, never hand-edit)
+scripts/demo.sh    one-command setup + start
 docs/              committed documentation; docs/private/ is local-only
 ```
 
@@ -124,6 +126,7 @@ Prerequisites: Python 3.12, Node ≥ 22 with npm. Optional extras:
 py -3.12 -m venv backend/.venv                     # Linux/macOS: python3.12 -m venv backend/.venv
 backend/.venv/Scripts/python -m pip install -e "backend[dev]"
 cd backend
+.venv/Scripts/python -m app.cli setup-demo         # init-db + users eng1/appr1 + empty demo project (re-runnable)
 .venv/Scripts/python -m app.cli init-db            # creates backend/var/datasheet_pilot.db (SQLite) + seeds config
 .venv/Scripts/python -m app.cli create-user --username eng1 --role engineer
 .venv/Scripts/python -m app.cli create-user --username appr1 --role approver
@@ -137,7 +140,13 @@ cd backend
 cd frontend
 npm install
 npm run dev                                        # http://localhost:5173 (proxies /api to :8000)
-npm run build                                      # tsc -b + vite build; must pass
+npm run build                                      # tsc -b + vite build; must pass. The API then also serves
+                                                   # the UI at http://localhost:8000 (D35)
+
+# one command: install, build, setup-demo, start on :8000
+scripts/demo.sh
+# opt-in browser test of the whole P-101 demo (needs a build + `pip install -e "backend[ui-test]"`)
+cd backend && DSP_UI_E2E=1 .venv/Scripts/python -m pytest tests/ui
 
 # optional
 docker compose up -d db                            # PostgreSQL 17; then set DSP_DATABASE_URL (see .env.example)

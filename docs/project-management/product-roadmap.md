@@ -66,15 +66,15 @@ and all tests pass, but no second reviewer has verified them yet.
 
 | # | Area | Finding | State |
 |---|---|---|---|
-| R1 | Compliance engine | Material check returns Compliant when the required grade appears anywhere in the text ("A216 WCC, impeller WCB") | open: **fix first** |
-| R2 | Compliance engine | Hydrotest: a stated "1.5 × MAWP" wins over a contradicting test pressure / MAWP ratio | open: **fix first** |
-| R3 | Compliance engine | Numeric and code checks read only the first candidate and ignore `multiple_values` flags; disagreeing values must give Unclear | open: **fix first** |
-| R4 | Compliance engine | `numeric_equal` lacks the D27 stated-precision guard ("40 HP" vs 30 kW) | open |
+| R1 | Compliance engine | Material check returns Compliant when the required grade appears anywhere in the text ("A216 WCC, impeller WCB") | landed (D34: unlisted grade-like text gives Unclear) |
+| R2 | Compliance engine | Hydrotest: a stated "1.5 × MAWP" wins over a contradicting test pressure / MAWP ratio | landed (D34: disagreement gives Unclear, `CLR-HYDRO-005`) |
+| R3 | Compliance engine | Numeric and code checks read only the first candidate and ignore `multiple_values` flags; disagreeing values must give Unclear | landed (D34, all five check methods, `CLR-GEN-005`) |
+| R4 | Compliance engine | `numeric_equal` lacks the D27 stated-precision guard ("40 HP" vs 30 kW) | landed |
 | R5 | Compliance engine | The hedge/negation lexicon scans the whole quote rather than the value clause ("…; NPSHr approx. 3 m" masks a flow shortfall) | open |
 | R6 | Compliance engine | An advisory LLM answer is labelled `method = llm` (read); seal-plan parsing differs between extraction and compliance | open |
 | R7 | Extraction | D29: when a shared label parses cleanly for both fields, neither is flagged; LLM candidates point at the label cell (read) | open |
 | R8 | Documents | Removing a document while its extraction is queued brings it back when the job finishes | open |
-| R9 | Downloads | Non-Latin-1 file names (e.g. "P–101") cause a 500 in Content-Disposition | open |
+| R9 | Downloads | Non-Latin-1 file names (e.g. "P–101") cause a 500 in Content-Disposition | landed (RFC 5987 `filename*`) |
 | R10 | Uploads | The 50 MB limit is checked only after the body is spooled; no xlsx zip-bomb cap | open |
 | R11 | Audit | Missing `project_id` on conflict rows; no `before` on conflict resolution; the override audit row omits the deviation change | open |
 | R12 | MDS history | Snapshots and the content hash omit the verbatim original and the provenance fields | partial: check |
@@ -96,7 +96,7 @@ mentor-approved engineering rules.
 | **M1 – Schema and rules freeze** (weeks 1–3) | The mentor answers the open questions OQ-01 … OQ-29. Each answered DA becomes `mentor_approved` or is replaced. The field schema is frozen at v1.x. Mentor rule summaries (MRS) are encoded as rules; their text is never copied. |
 | **M2 – Input coverage** (weeks 3–6) | Scanned-PDF OCR (RapidOCR / PaddleOCR, CPU-capable) as `ocr_text` with per-word bboxes. Optional Docling layout parsing (kept only if the evaluation shows a gain, OQ-28). `.xls` input via conversion. Upload of the customer MDS template with a cell-mapping UI. |
 | **M3 – Evaluation harness** (weeks 6–9) | Gold data labelled by someone other than the developer (OQ-25), with a dev/held-out split. Field-level precision/recall, unit-normalisation accuracy, compliance-class accuracy, traceability coverage, clarification relevance and time-per-datasheet. Committed reports under `reports/evaluation/`. LLM prompt and model comparison (e.g. Qwen3 4B vs 8B, on-prem GPU). |
-| **M4 – Hardening and demo** (weeks 9–12) | Background worker process. PostgreSQL as the default, with immutability triggers and an INSERT-only audit grant. Per-project roles. Password re-entry at approval. Playwright end-to-end tests. Time study with engineers. Final demonstration. |
+| **M4 – Hardening and demo** (weeks 9–12) | Background worker process. PostgreSQL as the default, with immutability triggers and an INSERT-only audit grant. Per-project roles. Password re-entry at approval. Playwright end-to-end tests (P-101 happy path done 2026-12-14; role, dialog and error paths still to do). Time study with engineers. Final demonstration. |
 
 **Exit criteria.**
 - POC targets agreed with the mentor (OQ-01) are **measured** on the held-out split and reported, whether met or not.

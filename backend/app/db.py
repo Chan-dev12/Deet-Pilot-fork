@@ -81,17 +81,24 @@ class Timestamps:
     )
 
 
+def ensure_sqlite_parent(url: str) -> None:
+    """Create the folder of a file-based SQLite URL (a fresh checkout has no ``var/``)."""
+    if not url.startswith("sqlite"):
+        return
+    path = url.split("///", 1)[-1]
+    if path and path != ":memory:":
+        from pathlib import Path
+
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+
+
 @lru_cache
 def get_engine() -> Engine:
     url = get_settings().database_url
     kwargs: dict = {"future": True}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
-        path = url.split("///", 1)[-1]
-        if path and path != ":memory:":
-            from pathlib import Path
-
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
+        ensure_sqlite_parent(url)
     engine = create_engine(url, **kwargs)
     if url.startswith("sqlite"):
 
