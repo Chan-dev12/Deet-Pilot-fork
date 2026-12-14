@@ -10,6 +10,9 @@ export function useMds(eid: string | null | undefined) {
     queryKey: qk.mds(eid ?? ""),
     queryFn: () => api.get<MdsOverview>(`/equipment/${eid}/mds`),
     enabled: !!eid,
+    // Approval state gates other pages (vendor offers, TBE) and is changed by another user (the
+    // approver), so it is re-read on every page visit rather than served from the 10 s cache.
+    staleTime: 0,
   });
 }
 

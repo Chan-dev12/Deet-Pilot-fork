@@ -133,7 +133,7 @@ function UserMenu() {
         onClick={() =>
           logout.mutate(undefined, { onSettled: () => navigate("/login", { replace: true }) })
         }
-        className="flex items-center gap-1 rounded px-2 py-1 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        className="flex items-center gap-1 rounded px-2 py-1 text-sm whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-slate-900"
       >
         <LogOut aria-hidden className="size-4" />
         Log out

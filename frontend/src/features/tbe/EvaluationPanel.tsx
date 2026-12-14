@@ -1,14 +1,34 @@
 // The current technical bid evaluation: create / recalculate, provisional banner (P13), scores,
 // item matrix, explanations and formula, text, workflow and exports.
-import { AlertTriangle, Calculator, RefreshCw, Scale } from "lucide-react";
+import { AlertTriangle, ArrowRight, Calculator, RefreshCw, Scale } from "lucide-react";
+import { Link } from "react-router";
 import { useCreateTbe, useTbeAction } from "@/api/hooks";
 import type { Tbe, TbeConfig } from "@/api/types";
 import { usePermissions } from "@/app/auth";
+import { useSelection } from "@/app/context";
 import { DisabledReason, ExportButton, ProblemAlert } from "@/components/common";
 import { Alert, Badge, Button, Card, CardBody, CardHeader, EmptyState, StatusBadge } from "@/components/ui";
 import { ItemMatrix, ScoresTable } from "./ScoresTable";
 import { TbeTextForm } from "./TbeTextForm";
 import { TbeWorkflow } from "./TbeWorkflow";
+
+/** Where the engineer confirms what keeps the TBE provisional (P13). Navigation only: nothing is confirmed here. */
+function ConfirmLinks() {
+  const { scopedHref } = useSelection();
+  const cls = "inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline";
+  return (
+    <p className="mt-2 flex flex-wrap gap-4">
+      <Link to={scopedHref("/compliance")} className={cls}>
+        Confirm compliance results
+        <ArrowRight aria-hidden className="size-3.5" />
+      </Link>
+      <Link to={scopedHref("/deviations")} className={cls}>
+        Confirm deviation severities
+        <ArrowRight aria-hidden className="size-3.5" />
+      </Link>
+    </p>
+  );
+}
 
 export const TBE_NOTICE = "Technical evaluation only — not a commercial selection";
 
@@ -118,6 +138,7 @@ export function EvaluationPanel({
                 <li key={r}>{r}</li>
               ))}
             </ul>
+            <ConfirmLinks />
           </Alert>
         )}
         <Actions tbe={tbe} equipmentId={equipmentId} config={config} />

@@ -6,6 +6,8 @@ from fastapi import FastAPI
 
 from app import errors
 from app.api.v1 import core, documents, mds, vendors
+from app.settings import get_settings
+from app.spa import mount_spa
 
 
 def create_app() -> FastAPI:
@@ -21,6 +23,10 @@ def create_app() -> FastAPI:
     @app.get("/api/health", include_in_schema=False)
     def health() -> dict:
         return {"status": "ok"}
+
+    # Last, so every API route above wins over the catch-all page route.
+    if get_settings().serve_frontend:
+        mount_spa(app, get_settings().frontend_dist)
 
     return app
 

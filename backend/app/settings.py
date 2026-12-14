@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     config_dir: Path = BACKEND_DIR / "config"
     datasets_dir: Path = REPO_DIR / "datasets" / "synthetic" / "v1"
 
+    # Built frontend served by the API process on the same port (`npm run build` first). Skipped
+    # when the folder has no index.html; `npm run dev` on :5173 keeps working either way.
+    frontend_dist: Path = REPO_DIR / "frontend" / "dist"
+    serve_frontend: bool = True
+
     # Uploads
     max_upload_mb: int = 50
 

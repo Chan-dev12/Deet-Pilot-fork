@@ -6,7 +6,10 @@ import type { DocumentRole, EquipmentSummary } from "@/api/types";
 import { Alert, Button, FormField, Input, Select } from "@/components/ui";
 
 /** Roles that can be uploaded here; vendor offers are uploaded in Vendor Compliance. */
-export const UPLOAD_ROLES: { value: Exclude<DocumentRole, "vendor_offer">; label: string }[] = [
+export const UPLOAD_ROLES: {
+  value: Exclude<DocumentRole, "vendor_offer">;
+  label: string;
+}[] = [
   { value: "pds", label: "Process Data Sheet (PDS)" },
   { value: "project_spec", label: "Project specification" },
   { value: "material_spec", label: "Material specification" },
@@ -66,14 +69,10 @@ export function UploadForm({
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <FormField label="Document role" required>
           {(props) => (
-            <Select
-              {...props}
-              value={role}
-              onChange={(e) => setRole(e.target.value as typeof role)}
-            >
+            <Select {...props} value={role} onChange={(e) => setRole(e.target.value as typeof role)}>
               {UPLOAD_ROLES.map((r) => (
                 <option key={r.value} value={r.value}>
                   {r.label}
@@ -98,24 +97,24 @@ export function UploadForm({
             </Select>
           )}
         </FormField>
+        <FormField
+          label="File"
+          required
+          hint="Excel workbook (.xlsx) or PDF, up to 50 MB. Scanned pages are detected and flagged: OCR is not available in the MVP."
+          error={problem ?? undefined}
+        >
+          {(props) => (
+            <Input
+              {...props}
+              ref={fileRef}
+              type="file"
+              accept=".xlsx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              className="h-auto py-1.5 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-2 file:py-1 file:text-sm"
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            />
+          )}
+        </FormField>
       </div>
-      <FormField
-        label="File"
-        required
-        hint="Excel workbook (.xlsx) or PDF, up to 50 MB. Scanned pages are detected and flagged: OCR is not available in the MVP."
-        error={problem ?? undefined}
-      >
-        {(props) => (
-          <Input
-            {...props}
-            ref={fileRef}
-            type="file"
-            accept=".xlsx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            className="h-auto py-1.5 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-2 file:py-1 file:text-sm"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          />
-        )}
-      </FormField>
       <p className="text-xs text-muted">Vendor offers are uploaded in Vendor Compliance.</p>
       {upload.error && <Alert tone="bad">{errorMessage(upload.error)}</Alert>}
       <div className="flex justify-end">

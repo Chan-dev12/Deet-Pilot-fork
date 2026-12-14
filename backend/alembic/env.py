@@ -6,12 +6,13 @@ from sqlalchemy import engine_from_config, pool
 
 import app.models  # noqa: F401  (registers all tables)
 from alembic import context
-from app.db import Base
+from app.db import Base, ensure_sqlite_parent
 from app.settings import get_settings
 
 config = context.config
 if not config.get_main_option("sqlalchemy.url"):
     config.set_main_option("sqlalchemy.url", get_settings().database_url)
+ensure_sqlite_parent(config.get_main_option("sqlalchemy.url") or "")
 target_metadata = Base.metadata
 
 

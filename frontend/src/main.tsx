@@ -10,7 +10,8 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 10_000,
-      refetchOnWindowFocus: false,
+      // Engineer and approver work in different windows: re-read when this one is focused again.
+      refetchOnWindowFocus: true,
       // Client errors (4xx) are final; retry network / server errors once.
       retry: (count, error) =>
         !(error instanceof ApiError && error.status >= 400 && error.status < 500) && count < 1,

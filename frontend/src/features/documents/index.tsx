@@ -14,12 +14,28 @@ function Library({ projectId, equipmentId }: { projectId: string; equipmentId: s
   const [scope, setScope] = useState<"equipment" | "project">("equipment");
   const effectiveScope = equipmentId ? scope : "project";
   const equipment = useProjectEquipment(projectId);
-  const documents = useDocuments(projectId, effectiveScope === "equipment" && equipmentId ? { equipment_id: equipmentId } : {});
+  const documents = useDocuments(
+    projectId,
+    effectiveScope === "equipment" && equipmentId ? { equipment_id: equipmentId } : {},
+  );
   const tags = Object.fromEntries((equipment.data ?? []).map((e) => [e.id, e.tag]));
 
   return (
-    <div className="grid grid-cols-3 gap-5">
-      <Card className={canEdit ? "col-span-2" : "col-span-3"}>
+    <div className="space-y-5">
+      {canEdit && (
+        <Card>
+          <CardHeader title="Upload document" />
+          <CardBody>
+            <UploadForm
+              key={equipmentId ?? "none"}
+              projectId={projectId}
+              equipment={equipment.data ?? []}
+              defaultEquipmentId={equipmentId}
+            />
+          </CardBody>
+        </Card>
+      )}
+      <Card>
         <CardHeader
           title="Documents"
           description="Originals are immutable. Removal is soft and needs a reason."
@@ -44,7 +60,7 @@ function Library({ projectId, equipmentId }: { projectId: string; equipmentId: s
             docs.length === 0 ? (
               <EmptyState icon={BookOpen} title="No documents yet">
                 {canEdit
-                  ? "Upload a PDS (.xlsx or .pdf) with the form on the right; extraction starts automatically."
+                  ? "Upload a PDS (.xlsx or .pdf) with the form above; extraction starts automatically."
                   : "An engineer needs to upload a PDS first."}
               </EmptyState>
             ) : (
@@ -53,19 +69,6 @@ function Library({ projectId, equipmentId }: { projectId: string; equipmentId: s
           }
         </QueryState>
       </Card>
-      {canEdit && (
-        <Card>
-          <CardHeader title="Upload document" />
-          <CardBody>
-            <UploadForm
-              key={equipmentId ?? "none"}
-              projectId={projectId}
-              equipment={equipment.data ?? []}
-              defaultEquipmentId={equipmentId}
-            />
-          </CardBody>
-        </Card>
-      )}
     </div>
   );
 }

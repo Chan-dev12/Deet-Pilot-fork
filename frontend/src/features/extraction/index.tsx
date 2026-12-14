@@ -30,6 +30,9 @@ function Extraction({ equipmentId }: { equipmentId: string }) {
   const fields = useExtractedFields(equipmentId);
   const conflicts = useConflicts(equipmentId);
   const config = useSystemConfig();
+  const resolvedConflictKeys = new Set(
+    (conflicts.data ?? []).filter((c) => c.status === "resolved").map((c) => c.field_key),
+  );
   const order = [...(config.data?.schema?.groups ?? config.data?.groups ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return (
@@ -50,7 +53,7 @@ function Extraction({ equipmentId }: { equipmentId: string }) {
               {groupFields(list, order).map((g) => (
                 <Card key={g.key}>
                   <CardHeader title={g.name} description={`${g.fields.length} value${g.fields.length > 1 ? "s" : ""}`} />
-                  <FieldTable fields={g.fields} />
+                  <FieldTable fields={g.fields} resolvedConflictKeys={resolvedConflictKeys} />
                 </Card>
               ))}
             </div>

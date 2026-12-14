@@ -26,6 +26,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.2", "ruff>=0.5"]
 postgres = ["psycopg[binary]>=3.2"]
+# Browser end-to-end test (tests/ui); then: python -m playwright install chromium
+ui-test = ["playwright>=1.45"]
 
 [tool.setuptools.packages.find]
 include = ["app*", "devtools*"]
